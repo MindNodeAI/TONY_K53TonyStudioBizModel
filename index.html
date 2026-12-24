@@ -1,0 +1,3107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TONY Studio 互動式事業發展藍圖與雲端管理系統</title>
+
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Mermaid.js for Professional Architecture & Flow Diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#F6F6F2',
+              forest: '#0F1D21',
+              forestLight: '#182B30',
+              jade: '#116859',
+              lime: '#D9F382',
+              ink: '#111E20',
+              muted: '#526063',
+              line: '#E3E5DF'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F6F2;
+      color: #111E20;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Signature Lime Highlighter Underline */
+    .lime-highlight {
+      background: linear-gradient(transparent 60%, #D9F382 60%, #D9F382 92%, transparent 92%);
+      padding: 0 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    /* Subtle Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F0F1EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7CCC6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9AA39C;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Mermaid SVG Responsive Styling */
+    .mermaid-wrapper svg {
+      max-width: 100% !important;
+      height: auto !important;
+      margin: 0 auto;
+    }
+    /* BMC Card Transitions */
+    .bmc-card {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bmc-card.dimmed {
+      opacity: 0.32;
+      transform: scale(0.99);
+    }
+    .bmc-card.highlighted {
+      border-color: #116859 !important;
+      box-shadow: 0 12px 28px -8px rgba(17, 104, 89, 0.25);
+      transform: translateY(-3px);
+    }
+    /* TONY AI Assistant Resizable Chat Widget & Font Sizes */
+    .tl-resize-handle {
+      cursor: nwse-resize;
+      touch-action: none;
+      user-select: none;
+    }
+    .tony-chat-font-sm .chat-scalable-text {
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .tony-chat-font-md .chat-scalable-text {
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .tony-chat-font-lg .chat-scalable-text {
+      font-size: 17px;
+      line-height: 1.72;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-[#D9F382] selection:text-[#0F1D21]">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-24 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header (Prevent awkward Chinese text wrapping at all screen widths) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E7E1]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[70px] gap-3">
+        <!-- Left Brand Identity -->
+        <a href="#section-ecosystem" class="flex items-center gap-2.5 shrink-0">
+          <img
+            src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
+            alt="TONY Studio Logo"
+            onerror="this.onerror=null;this.src='https://placehold.co/80x80/116859/FFFFFF?text=TS';"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain bg-white border border-[#E3E6DF] p-0.5 shadow-sm shrink-0"
+          />
+          <div class="whitespace-nowrap">
+            <div class="font-black text-sm sm:text-[16px] tracking-tight text-[#111E20]">
+              TONY Studio 事業發展藍圖
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] font-semibold text-[#116859]">
+              <span id="sync-dot" class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
+              <span>洞察先行 × <span id="sync-text">雲端已同步</span></span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Center Navigation Links (Single-line nowrap on wide screens) -->
+        <nav class="hidden 2xl:flex items-center gap-5 text-[13px] font-semibold text-[#3C4A4D] whitespace-nowrap">
+          <a href="#section-ecosystem" class="hover:text-[#116859] transition">跨域藍圖</a>
+          <a href="#section-architecture" class="hover:text-[#116859] transition">生態閉環圖</a>
+          <a href="#section-philosophy" class="hover:text-[#116859] transition">人機協作哲學</a>
+          <a href="#section-bmc" class="hover:text-[#116859] transition">商業模式畫布</a>
+          <a href="#section-ai-hub" class="hover:text-[#116859] transition">AI 策略工作台</a>
+          <a href="#section-creator" class="hover:text-[#116859] transition">創作者簡介</a>
+          <button type="button" onclick="openCMSModal('history')" class="hover:text-[#116859] transition cursor-pointer">版本與備份</button>
+        </nav>
+
+        <!-- Right Pill Controls (Strictly nowrap so pills never break into 2 lines) -->
+        <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+          <a href="#section-philosophy" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FDF6E2] hover:bg-[#F9ECC7] text-[#945F14] border border-[#F1D899] transition">
+            <span>🎉</span>
+            <span>方法論沙盒</span>
+          </a>
+
+          <button type="button" onclick="openCMSModal('ecosystem')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#111E22] hover:bg-[#1E3137] text-white shadow-sm transition cursor-pointer">
+            <i data-lucide="settings" class="w-3.5 h-3.5 text-[#D9F382]"></i>
+            <span>後台管理</span>
+          </button>
+
+          <button type="button" onclick="openApiKeyModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white hover:bg-[#F4F6F1] border border-[#DCE0DA] hover:border-[#116859] text-[#2A373A] transition cursor-pointer" title="點擊設定自訂 API Key 或下載獨立部署網頁">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0"></i>
+            <span id="active-model-badge">gemini-helium</span>
+            <span id="apikey-status-pill" class="px-1.5 py-0.5 rounded-full bg-[#E7EFEA] text-[#116859] text-[10px] font-extrabold">內建/金鑰</span>
+          </button>
+
+          <a href="#section-creator" class="hidden md:flex items-center gap-2 pl-1 text-xs font-bold text-[#111E20] hover:text-[#116859] transition">
+            <img
+              src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+              alt="TONY 楊文澤顧問"
+              onerror="this.onerror=null;this.src='https://placehold.co/64x64/0F1D21/D9F382?text=TONY';"
+              class="w-7 h-7 rounded-full object-cover border border-[#116859]/40 shadow-sm shrink-0"
+            />
+            <span>楊文澤</span>
+            <span class="px-2 py-0.5 rounded-md border border-[#DCE0DA] bg-[#F8F9F6] text-[11px] font-medium text-[#526063]">顧問</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Clean Secondary Quick-Jump Subbar (Visible whenever 2xl nav is hidden) -->
+      <div class="flex 2xl:hidden items-center gap-2 overflow-x-auto pb-2.5 pt-0.5 no-scrollbar text-xs font-semibold whitespace-nowrap">
+        <a href="#section-ecosystem" class="shrink-0 px-3 py-1 rounded-full bg-[#ECEEE9] hover:bg-[#E1E4DD] text-[#111E20] transition">跨域藍圖</a>
+        <a href="#section-architecture" class="shrink-0 px-3 py-1 rounded-full bg-white hover:bg-[#F3F4F0] border border-[#DCE0DA] text-[#3C4A4D] transition">生態閉環圖</a>
+        <a href="#section-philosophy" class="shrink-0 px-3 py-1 rounded-full bg-white hover:bg-[#F3F4F0] border border-[#DCE0DA] text-[#3C4A4D] transition">人機協作哲學</a>
+        <a href="#section-bmc" class="shrink-0 px-3 py-1 rounded-full bg-white hover:bg-[#F3F4F0] border border-[#DCE0DA] text-[#3C4A4D] transition">商業模式畫布</a>
+        <a href="#section-ai-hub" class="shrink-0 px-3 py-1 rounded-full bg-[#116859] text-white transition">AI 策略工作台</a>
+        <a href="#section-creator" class="shrink-0 px-3 py-1 rounded-full bg-white hover:bg-[#F3F4F0] border border-[#DCE0DA] text-[#3C4A4D] transition">創作者簡介</a>
+        <button type="button" onclick="openCMSModal('history')" class="shrink-0 px-3 py-1 rounded-full bg-white hover:bg-[#F3F4F0] border border-[#DCE0DA] text-[#3C4A4D] transition cursor-pointer">版本與備份</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-16 sm:space-y-20">
+
+    <!-- ==========================================
+         HERO & SECTION 1: 跨域事業藍圖 (EDITORIAL SPLIT HERO)
+         ========================================== -->
+    <section id="section-ecosystem" class="space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left 7 Cols: Editorial Headline with Lime Highlight & Pill Buttons -->
+        <div class="lg:col-span-7 space-y-6 pt-1">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E5ECE9] text-[#115E50] text-xs font-extrabold tracking-wide">
+            <span>HUMAN INSIGHT, AI AMPLIFIED</span>
+            <span>·</span>
+            <span id="hero-architect">楊文澤（TONY 老師）AI 人機協作與創新架構師</span>
+          </div>
+
+          <div class="space-y-3">
+            <p id="hero-title" class="text-sm font-bold text-[#116859] tracking-wide">
+              TONY Studio 的跨域事業藍圖
+            </p>
+            <h1 class="text-3xl sm:text-4xl xl:text-[46px] font-black tracking-tight text-[#111E20] leading-[1.24]">
+              先萃煉人的專業洞察，<br />
+              再轉化為<span id="hero-core-value" class="lime-highlight">把人的洞察轉化為 AI 工作系統</span>。
+            </h1>
+          </div>
+
+          <p class="text-sm sm:text-[15px] text-[#49575A] leading-relaxed">
+            以 <strong class="text-[#111E20] font-bold">設計與品牌行銷、企業經營與策略、AI 工作系統開發、教學與方法研究</strong> 四大跨域專業奠定基礎，串聯 <strong class="text-[#111E20] font-bold">智商戰 SMEbig、龍華科技大學、卡爾吉特</strong> 三大策略場域夥伴，從產業需求、培訓與導入方法一路彙整驗證，沉澱出可複製的商業核心資產。
+          </p>
+
+          <!-- 3 Signature CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#section-architecture" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#101E22] hover:bg-[#1B2F35] text-white text-xs sm:text-sm font-bold shadow-sm transition whitespace-nowrap">
+              <span>📚</span>
+              <span>循序檢視三大藍圖架構 ↓</span>
+            </a>
+            <a href="#section-philosophy" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#116859] hover:bg-[#0E5649] text-white text-xs sm:text-sm font-bold shadow-sm transition whitespace-nowrap">
+              <span>🚀</span>
+              <span>啟動 AI 方法論問題診斷</span>
+            </a>
+            <a href="#section-bmc" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-[#F9FAF7] text-[#111E20] border border-[#DCDFD9] text-xs sm:text-sm font-bold shadow-sm transition whitespace-nowrap">
+              <span>📄</span>
+              <span>商業模式畫布總覽</span>
+            </a>
+          </div>
+
+          <!-- 4 Cross-Domain Pillars Strip -->
+          <div class="pt-2">
+            <div class="text-[11px] font-extrabold text-[#116859] uppercase tracking-widest mb-2.5">
+              FOUR CROSS-DOMAIN PILLARS · 四大跨域專業支柱
+            </div>
+            <div id="pillars-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Deep Forest-Slate Asset & Matrix Card -->
+        <div class="lg:col-span-5 rounded-[26px] bg-[#0F1D21] text-white p-6 sm:p-7 shadow-2xl border border-[#1E3238] space-y-5">
+          <div class="flex items-start justify-between gap-3 border-b border-[#20353B] pb-4">
+            <div>
+              <div class="text-[11px] font-extrabold tracking-widest text-[#9AB0B4] uppercase">
+                CORE ASSETS & STRATEGIC MATRIX
+              </div>
+              <h2 class="text-lg sm:text-xl font-black text-white mt-0.5">
+                核心資產與跨域夥伴實證矩陣
+              </h2>
+            </div>
+            <span class="shrink-0 px-3 py-1 rounded-full bg-[#D9F382] text-[#0F1D21] text-xs font-extrabold whitespace-nowrap">
+              3+3 關鍵閉環
+            </span>
+          </div>
+
+          <!-- Numbered 01-06 List -->
+          <div id="core-assets-list" class="divide-y divide-[#1D3036]"></div>
+
+          <div class="pt-2 border-t border-[#20353B] flex items-center justify-between text-xs text-[#8CA2A6]">
+            <span>雲端版本：<span id="last-updated-label" class="text-[#D9F382] font-semibold">即時同步</span></span>
+            <button type="button" onclick="openCMSModal('ecosystem')" class="text-white hover:text-[#D9F382] font-bold inline-flex items-center gap-1 cursor-pointer transition">
+              <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> 編輯藍圖資產
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           SECTION 01: 跨域生態閉環圖 (MERMAID)
+           ========================================== -->
+      <div id="section-architecture" class="pt-10 border-t border-[#E1E4DD] space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div class="text-xs font-extrabold tracking-widest text-[#116859] uppercase mb-1">
+              SECTION 01 · MASTER ARCHITECTURE & ECOSYSTEM SYNERGY
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#111E20]">
+              跨域夥伴生態與核心資產轉化架構（含並行價值閉環圖）
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-end shrink-0">
+            <button type="button" onclick="toggleMermaidSource('eco')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-[#F2F4EF] text-[#2A373A] border border-[#DCDFD9] transition inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+              <i data-lucide="code-2" class="w-3.5 h-3.5 text-[#116859]"></i> 檢視 Mermaid 語法
+            </button>
+            <button type="button" onclick="openCMSModal('diagrams')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#101E22] hover:bg-[#1C3137] text-white transition inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5 text-[#D9F382]"></i> AI 修改架構圖
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-[24px] bg-white border border-[#E2E5DF] p-5 sm:p-8 shadow-sm space-y-6">
+          <!-- Mermaid Render Container -->
+          <div class="rounded-2xl bg-[#F8F9F5] border border-[#E6E8E2] p-4 sm:p-6 overflow-x-auto">
+            <div id="mermaid-eco-container" class="mermaid-wrapper min-h-[240px] flex items-center justify-center"></div>
+          </div>
+
+          <!-- Collapsible Mermaid Source Code Viewer -->
+          <div id="mermaid-eco-source-box" class="hidden rounded-2xl bg-[#0F1D21] p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs text-[#9AB0B4]">
+              <span>Mermaid.js 原始碼（可於後台直接維護或透過 AI 更新）</span>
+              <button type="button" onclick="copyText('mermaid-eco-raw')" class="text-[#D9F382] hover:underline inline-flex items-center gap-1 cursor-pointer font-bold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> 複製語法
+              </button>
+            </div>
+            <pre id="mermaid-eco-raw" class="text-xs text-[#D9F382] font-mono overflow-x-auto leading-relaxed"></pre>
+          </div>
+
+          <!-- Strategic Partners Detail Cards -->
+          <div id="partners-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 02: 人機協作哲學與方法論 (SLIDE 2)
+         ========================================== -->
+    <section id="section-philosophy" class="pt-10 border-t border-[#E1E4DD] space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold tracking-widest text-[#116859] uppercase">
+            SECTION 02 · HUMAN INSIGHT, AI AMPLIFIED · COLLABORATION METHODOLOGY
+          </div>
+          <h2 id="philo-main-question" class="text-2xl sm:text-3xl font-black text-[#111E20]">
+            AI 進步這麼快，我們該怎麼跟它一起工作？
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E8EFEA] border border-[#CBE0D6] text-[#0E584B] text-xs sm:text-sm font-bold self-start">
+          <span>💡</span>
+          <span id="philo-core-quote">「發現問題與定義問題，往往比解決問題更重要。」</span>
+        </div>
+      </div>
+
+      <!-- 3 Core Inquiry Cards (學習 / 工作 / 創作) -->
+      <div id="inquiries-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+
+      <!-- Two-Column: Mermaid Methodology Flowchart + Live AI Problem Definition Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left 7 Cols: 3-Step Methodology + Mermaid Flow -->
+        <div class="lg:col-span-7 rounded-[24px] bg-white border border-[#E2E5DF] p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold text-[#116859] uppercase tracking-widest">THREE-STEP TRANSFORMATION</span>
+                <h3 class="text-xl font-black text-[#111E20] mt-0.5">人機協作價值重塑三部曲</h3>
+              </div>
+              <button type="button" onclick="toggleMermaidSource('philo')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#F4F5F0] hover:bg-[#E7EAE2] text-[#2A373A] border border-[#DCDFD9] transition inline-flex items-center gap-1 cursor-pointer shrink-0">
+                <i data-lucide="code-2" class="w-3.5 h-3.5 text-[#116859]"></i> 語法
+              </button>
+            </div>
+
+            <div id="methodology-steps-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Mermaid Flowchart for 3-Step Loop -->
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-[#F8F9F5] border border-[#E6E8E2] p-4 overflow-x-auto">
+              <div id="mermaid-philo-container" class="mermaid-wrapper min-h-[170px] flex items-center justify-center"></div>
+            </div>
+            <div id="mermaid-philo-source-box" class="hidden rounded-xl bg-[#0F1D21] p-3">
+              <pre id="mermaid-philo-raw" class="text-xs text-[#D9F382] font-mono overflow-x-auto"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Interactive AI Mechanism #1 - Deep Forest Card -->
+        <div class="lg:col-span-5 rounded-[26px] bg-[#0F1D21] text-white border border-[#1E3238] p-6 sm:p-7 flex flex-col justify-between shadow-xl">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#193338] text-[#D9F382] border border-[#2B4D53]">
+                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                AI 互動方法論沙盒
+              </span>
+              <span class="text-xs text-[#8CA2A6] font-semibold">gemini-helium 驅動</span>
+            </div>
+
+            <h3 class="text-xl font-black text-white">人機協作「問題定義與分工」即時診斷</h3>
+            <p class="text-xs sm:text-sm text-[#B7C7CA] leading-relaxed">
+              輸入您或企業面臨的業務痛點，系統將依據 TONY Studio 的<strong class="text-[#D9F382]">「發現問題 → 重新定義可能 → 重新設計分工」</strong>框架進行實戰剖析。
+            </p>
+
+            <!-- Quick Preset Pills -->
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="fillDiagnosticSample('品牌行銷團隊每天花大量時間產製社群圖文，導入AI後產量變多但缺乏品牌獨特觀點與轉換率')" class="text-[11px] px-2.5 py-1 rounded-lg bg-[#172A30] hover:bg-[#213A42] text-[#D6E2E4] border border-[#274047] transition cursor-pointer">
+                範例：品牌行銷缺乏觀點
+              </button>
+              <button type="button" onclick="fillDiagnosticSample('顧問公司想把資深顧問經驗數位化，但擔心AI直接給標準答案會削弱客戶對顧問的價值感')" class="text-[11px] px-2.5 py-1 rounded-lg bg-[#172A30] hover:bg-[#213A42] text-[#D6E2E4] border border-[#274047] transition cursor-pointer">
+                範例：顧問經驗系統化
+              </button>
+              <button type="button" onclick="fillDiagnosticSample('大學教師希望讓學生在課堂使用AI輔助專題，但苦惱如何評量學生的真實思考能力')" class="text-[11px] px-2.5 py-1 rounded-lg bg-[#172A30] hover:bg-[#213A42] text-[#D6E2E4] border border-[#274047] transition cursor-pointer">
+                範例：教育評量與思考訓練
+              </button>
+            </div>
+
+            <div>
+              <textarea id="diag-input" rows="3" placeholder="請描述您的企業痛點、工作流程瓶頸或想導入 AI 的場域..." class="w-full rounded-xl bg-[#091316] border border-[#263E45] focus:border-[#D9F382] focus:outline-none p-3 text-sm text-white placeholder-[#688085] resize-none"></textarea>
+            </div>
+
+            <button type="button" id="btn-run-diag" onclick="runMethodologyDiagnosis()" class="w-full py-3 px-4 rounded-xl font-extrabold text-sm bg-[#D9F382] hover:bg-[#E4F89E] text-[#0F1D21] shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>啟動 TONY Studio 方法論診斷</span>
+            </button>
+          </div>
+
+          <!-- Output Result Area -->
+          <div id="diag-output" class="mt-5 rounded-2xl bg-[#091316] border border-[#1E3238] p-4 text-xs sm:text-sm space-y-3 min-h-[175px] flex flex-col justify-center">
+            <div class="text-center text-[#789094] space-y-1.5">
+              <i data-lucide="lightbulb" class="w-6 h-6 mx-auto text-[#D9F382]/70"></i>
+              <p>輸入情境後點擊診斷，立即體驗「把人的洞察轉化為 AI 工作系統」的思考框架。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 03: 商業模式畫布 BMC (SLIDE 3)
+         ========================================== -->
+    <section id="section-bmc" class="pt-10 border-t border-[#E1E4DD] space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-extrabold tracking-widest text-[#116859] uppercase mb-1">
+            SECTION 03 · BUSINESS MODEL CANVAS & VALUE CHAIN
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#111E20]">TONY Studio 的商業模式畫布（九宮格價值鏈聯動）</h2>
+          <p class="text-sm text-[#526063] mt-1">點擊任一畫布模組可高亮檢視「價值鏈聯動關係」，亦可開啟後台即時維護各區塊條目。</p>
+        </div>
+
+        <!-- Value Chain Filter Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="highlightBMCFlow('all')" id="bmc-filter-all" class="px-3.5 py-2 rounded-full text-xs font-bold bg-[#101E22] text-white transition cursor-pointer whitespace-nowrap">
+            顯示全部模組
+          </button>
+          <button type="button" onclick="highlightBMCFlow('creation')" id="bmc-filter-creation" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white hover:bg-[#ECEEE9] text-[#2A373A] border border-[#DCDFD9] transition cursor-pointer whitespace-nowrap">
+            左翼：研發與供給端
+          </button>
+          <button type="button" onclick="highlightBMCFlow('delivery')" id="bmc-filter-delivery" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white hover:bg-[#ECEEE9] text-[#2A373A] border border-[#DCDFD9] transition cursor-pointer whitespace-nowrap">
+            右翼：市場與交付端
+          </button>
+          <button type="button" onclick="highlightBMCFlow('finance')" id="bmc-filter-finance" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white hover:bg-[#ECEEE9] text-[#2A373A] border border-[#DCDFD9] transition cursor-pointer whitespace-nowrap">
+            底層：財務與變現模型
+          </button>
+        </div>
+      </div>
+
+      <!-- Classic 5-Column Osterwalder Business Model Canvas Grid -->
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Col 1: Key Partners -->
+          <div id="bmc-partners" onclick="selectBMCBlock('partners')" class="bmc-card lg:row-span-2 rounded-2xl bg-white border border-[#E2E5DF] p-5 flex flex-col justify-between cursor-pointer shadow-sm"></div>
+
+          <!-- Col 2: Key Activities & Key Resources -->
+          <div class="lg:row-span-2 flex flex-col gap-4">
+            <div id="bmc-activities" onclick="selectBMCBlock('activities')" class="bmc-card flex-1 rounded-2xl bg-white border border-[#E2E5DF] p-5 cursor-pointer shadow-sm"></div>
+            <div id="bmc-resources" onclick="selectBMCBlock('resources')" class="bmc-card flex-1 rounded-2xl bg-white border border-[#E2E5DF] p-5 cursor-pointer shadow-sm"></div>
+          </div>
+
+          <!-- Col 3: Value Propositions (Deep Forest Center Hub) -->
+          <div id="bmc-valueProp" onclick="selectBMCBlock('valueProp')" class="bmc-card lg:row-span-2 rounded-2xl bg-[#0F1D21] text-white border-2 border-[#116859] p-5 flex flex-col justify-between cursor-pointer shadow-xl"></div>
+
+          <!-- Col 4: Customer Relationships & Channels -->
+          <div class="lg:row-span-2 flex flex-col gap-4">
+            <div id="bmc-relationships" onclick="selectBMCBlock('relationships')" class="bmc-card flex-1 rounded-2xl bg-white border border-[#E2E5DF] p-5 cursor-pointer shadow-sm"></div>
+            <div id="bmc-channels" onclick="selectBMCBlock('channels')" class="bmc-card flex-1 rounded-2xl bg-white border border-[#E2E5DF] p-5 cursor-pointer shadow-sm"></div>
+          </div>
+
+          <!-- Col 5: Customer Segments -->
+          <div id="bmc-segments" onclick="selectBMCBlock('segments')" class="bmc-card lg:row-span-2 rounded-2xl bg-white border border-[#E2E5DF] p-5 flex flex-col justify-between cursor-pointer shadow-sm"></div>
+        </div>
+
+        <!-- Bottom 2 Columns: Cost Structure & Revenue Streams -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div id="bmc-costs" onclick="selectBMCBlock('costs')" class="bmc-card rounded-2xl bg-white border border-[#E2E5DF] p-5 cursor-pointer shadow-sm"></div>
+          <div id="bmc-revenues" onclick="selectBMCBlock('revenues')" class="bmc-card rounded-2xl bg-[#F2F7F4] border border-[#BBD6CB] p-5 cursor-pointer shadow-sm"></div>
+        </div>
+      </div>
+
+      <!-- Mermaid Diagram 3: Commercial Flywheel & Revenue Synergy -->
+      <div class="rounded-[24px] bg-white border border-[#E2E5DF] p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ECEEE9] pb-4">
+          <div>
+            <span class="text-[11px] font-extrabold text-[#116859] uppercase tracking-widest">COMMERCIAL FLYWHEEL</span>
+            <h3 class="text-lg sm:text-xl font-black text-[#111E20] mt-0.5">商業變現與知識資產複利飛輪圖 (Mermaid)</h3>
+          </div>
+          <button type="button" onclick="toggleMermaidSource('flywheel')" class="self-start sm:self-center px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#F4F5F0] hover:bg-[#E7EAE2] text-[#2A373A] border border-[#DCDFD9] transition inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+            <i data-lucide="code-2" class="w-3.5 h-3.5 text-[#116859]"></i> 檢視飛輪語法
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-[#F8F9F5] border border-[#E6E8E2] p-4 sm:p-6 overflow-x-auto">
+          <div id="mermaid-flywheel-container" class="mermaid-wrapper min-h-[200px] flex items-center justify-center"></div>
+        </div>
+
+        <div id="mermaid-flywheel-source-box" class="hidden rounded-xl bg-[#0F1D21] p-3">
+          <pre id="mermaid-flywheel-raw" class="text-xs text-[#D9F382] font-mono overflow-x-auto"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 04: AI 策略工作台 (AI INTELLIGENCE HUB)
+         ========================================== -->
+    <section id="section-ai-hub" class="pt-10 border-t border-[#E1E4DD] space-y-6">
+      <div class="rounded-[28px] bg-white border border-[#E2E5DF] p-6 sm:p-10 shadow-sm space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#ECEEE9] pb-6">
+          <div class="space-y-1.5">
+            <div class="text-xs font-extrabold tracking-widest text-[#116859] uppercase">
+              SECTION 04 · AI CO-ARCHITECT & REALTIME MARKET RADAR
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#111E20]">AI 事業藍圖演進工作台（支援即時網路趨勢檢索）</h2>
+            <p class="text-sm text-[#526063] max-w-3xl">
+              由 <strong class="text-[#116859]">gemini-helium</strong> 引擎驅動，自動讀取雲端最新藍圖與九宮格商業模式畫布，結合最新產業動態提出演進建議，並可<strong class="text-[#111E20]">一鍵將策略條目寫入雲端畫布</strong>。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 self-start shrink-0">
+            <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#F4F6F1] border border-[#DCE0DA] text-xs sm:text-sm font-bold text-[#111E20] cursor-pointer select-none">
+              <input type="checkbox" id="chk-google-search" checked class="w-4 h-4 accent-[#116859] rounded cursor-pointer" />
+              <span>啟用 Google 即時趨勢搜尋佐證</span>
+            </label>
+            <button type="button" onclick="openApiKeyModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#0F1D21] hover:bg-[#192E34] text-[#D9F382] text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+              <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+              <span>金鑰設定與獨立版下載</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Preset Strategy Prompts -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button type="button" onclick="runAIStrategyAdvisor('檢視目前的「收入來源」與「關鍵資源」，建議 2 個高毛利、可規模化的 AI Skill 或數位訂閱產品方案')" class="text-left p-4 rounded-2xl bg-[#F8F9F5] hover:bg-[#EFF3EC] border border-[#E3E6DF] hover:border-[#116859] transition group cursor-pointer">
+            <div class="text-xs font-extrabold text-[#116859] mb-1 flex items-center justify-between">
+              <span>01 · 產品規模化設計</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100"></i>
+            </div>
+            <p class="text-xs font-medium text-[#3C4A4D] line-clamp-2">設計高毛利、可規模化的 AI Skill 與數位訂閱產品方案</p>
+          </button>
+
+          <button type="button" onclick="runAIStrategyAdvisor('根據最新企業 AI Agent 與人機協作趨勢，建議 TONY Studio 在「關鍵活動」與「客戶關係」可以強化哪些新服務？')" class="text-left p-4 rounded-2xl bg-[#F8F9F5] hover:bg-[#EFF3EC] border border-[#E3E6DF] hover:border-[#116859] transition group cursor-pointer">
+            <div class="text-xs font-extrabold text-[#116859] mb-1 flex items-center justify-between">
+              <span>02 · 最新 AI Agent 趨勢對接</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100"></i>
+            </div>
+            <p class="text-xs font-medium text-[#3C4A4D] line-clamp-2">結合最新企業 AI 趨勢強化關鍵活動與共創服務</p>
+          </button>
+
+          <button type="button" onclick="runAIStrategyAdvisor('針對「智商戰 SMEbig、龍華科技大學、卡爾吉特」三大夥伴，規劃一個三方聯動的年度旗艦產學示範專案')" class="text-left p-4 rounded-2xl bg-[#F8F9F5] hover:bg-[#EFF3EC] border border-[#E3E6DF] hover:border-[#116859] transition group cursor-pointer">
+            <div class="text-xs font-extrabold text-[#116859] mb-1 flex items-center justify-between">
+              <span>03 · 三大夥伴聯動提案</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100"></i>
+            </div>
+            <p class="text-xs font-medium text-[#3C4A4D] line-clamp-2">串聯三大策略夥伴打造跨產業標竿實證案例</p>
+          </button>
+
+          <button type="button" onclick="runAIStrategyAdvisor('診斷目前商業模式畫布的「成本結構」與「接觸通路」，提出提升獲客效率與降低交付邊際成本的具體做法')" class="text-left p-4 rounded-2xl bg-[#F8F9F5] hover:bg-[#EFF3EC] border border-[#E3E6DF] hover:border-[#116859] transition group cursor-pointer">
+            <div class="text-xs font-extrabold text-[#116859] mb-1 flex items-center justify-between">
+              <span>04 · 獲客與成本結構優化</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100"></i>
+            </div>
+            <p class="text-xs font-medium text-[#3C4A4D] line-clamp-2">提升內容漏斗轉換率並降低專案交付邊際成本</p>
+          </button>
+        </div>
+
+        <!-- Custom Query Input -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="ai-advisor-input" type="text" placeholder="向 TONY 老師 AI 策略助理提問，例如：如果明年想拓展海外華人企業內訓市場，商業模式畫布該如何調整？" class="flex-1 rounded-2xl bg-[#F8F9F5] border border-[#D8DDD5] focus:border-[#116859] focus:bg-white focus:outline-none px-4 py-3.5 text-sm text-[#111E20] placeholder-[#7A878A]" onkeydown="if(event.key==='Enter') runAIStrategyAdvisor()" />
+          <button type="button" id="btn-ai-advisor" onclick="runAIStrategyAdvisor()" class="px-6 py-3.5 rounded-2xl font-bold text-sm bg-[#116859] hover:bg-[#0E5649] text-white shadow-sm transition inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer whitespace-nowrap">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>進行智慧策略推演</span>
+          </button>
+        </div>
+
+        <!-- AI Strategy Response Area -->
+        <div id="ai-advisor-output" class="hidden rounded-2xl bg-[#0F1D21] text-white p-6 space-y-5 shadow-lg"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 05: 平台創作者 TONY 顧問簡介 (CREATOR PROFILE)
+         ========================================== -->
+    <section id="section-creator" class="pt-10 border-t border-[#E1E4DD] space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-extrabold tracking-widest text-[#116859] uppercase mb-1">
+            SECTION 05 · PLATFORM CREATOR &amp; CHIEF ARCHITECT
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#111E20]">
+            平台創作者簡介｜TONY 楊文澤 顧問
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E5ECE9] text-[#115E50] text-xs font-extrabold self-start sm:self-end">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i>
+          <span>產官學研跨域實戰 × 生成式 AI 創新架構</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left 4 Cols: Deep Forest-Slate Consultant Portrait & Identity Card -->
+        <div class="lg:col-span-4 rounded-[26px] bg-[#0F1D21] text-white p-6 sm:p-8 shadow-2xl border border-[#1E3238] flex flex-col justify-between space-y-6">
+          <div class="space-y-6">
+            <!-- Avatar & Brand Logo Badge -->
+            <div class="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto">
+              <div class="w-full h-full rounded-3xl overflow-hidden border-2 border-[#D9F382] shadow-xl bg-[#16282E]">
+                <img
+                  src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+                  alt="TONY 楊文澤 老師"
+                  onerror="this.onerror=null;this.src='https://placehold.co/320x320/0F1D21/D9F382?text=TONY';"
+                  class="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div class="absolute -bottom-3 -right-3 w-12 h-12 rounded-2xl bg-white p-1.5 shadow-lg border border-[#DCE0DA] flex items-center justify-center">
+                <img
+                  src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
+                  alt="TONY Studio Logo"
+                  onerror="this.onerror=null;this.src='https://placehold.co/64x64/116859/FFFFFF?text=TS';"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+            </div>
+
+            <!-- Name & Core Role Badges -->
+            <div class="text-center space-y-3 pt-1">
+              <div>
+                <div class="text-[11px] font-extrabold tracking-widest text-[#D9F382] uppercase">
+                  FOUNDER &amp; PRINCIPAL CONSULTANT
+                </div>
+                <h3 class="text-2xl font-black text-white mt-1">TONY 楊文澤 老師</h3>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <span class="px-3 py-1 rounded-full bg-[#193338] border border-[#2C525A] text-[#D9F382] text-xs font-bold">
+                  資深數位行銷科技顧問
+                </span>
+                <span class="px-3 py-1 rounded-full bg-[#193338] border border-[#2C525A] text-white text-xs font-bold">
+                  生成式 AI 創作者
+                </span>
+                <span class="px-3 py-1 rounded-full bg-[#193338] border border-[#2C525A] text-white text-xs font-bold">
+                  創業導師
+                </span>
+              </div>
+            </div>
+
+            <!-- Current Positions inside Dark Card -->
+            <div class="p-4 rounded-2xl bg-[#15272C] border border-[#233D44] space-y-2.5">
+              <div class="flex items-center gap-2 text-xs font-extrabold text-[#D9F382] uppercase tracking-wider">
+                <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                <span>現職 Current</span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-100 font-semibold">
+                <li class="flex items-start gap-2">
+                  <span class="text-[#D9F382] mt-0.5">▪</span>
+                  <span>龍華科大 數位行銷講師</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#D9F382] mt-0.5">▪</span>
+                  <span>智策慧 品牌行銷科技顧問</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#20353B] text-center">
+            <p class="text-xs font-semibold text-[#9AB0B4] italic">
+              "Human Insight, AI Amplified."
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 8 Cols: Experience, Education & Expert Teaching Track Record -->
+        <div class="lg:col-span-8 flex flex-col gap-5">
+          <!-- Top Grid: Experience & Education -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Experience Card -->
+            <div class="rounded-[24px] bg-white border border-[#E2E5DF] p-6 shadow-sm space-y-3.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-extrabold text-[#116859] uppercase tracking-widest">EXPERIENCE</span>
+                  <h4 class="text-lg font-black text-[#111E20]">經歷 Experience</h4>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-[#E7EFEA] text-[#116859] flex items-center justify-center shrink-0">
+                  <i data-lucide="building-2" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-[#2A373A] font-medium leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="text-[#116859] font-black mt-0.5">▪</span>
+                  <span class="font-bold text-[#111E20]">脈動心聯股份有限公司 創辦人暨執行長</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#116859] mt-2 shrink-0"></span>
+                  <span>宏碁集團建碁 AOPEN 整合營銷處處長 / 全球品牌行銷總監 / 企業發言人</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#116859] mt-2 shrink-0"></span>
+                  <span>台灣數位看板多媒體聯盟 (DSMA) 副會長</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Education Card -->
+            <div class="rounded-[24px] bg-white border border-[#E2E5DF] p-6 shadow-sm space-y-3.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-extrabold text-[#116859] uppercase tracking-widest">EDUCATION</span>
+                  <h4 class="text-lg font-black text-[#111E20]">學歷 Education</h4>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-[#E7EFEA] text-[#116859] flex items-center justify-center shrink-0">
+                  <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-[#2A373A] font-medium leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#116859] mt-2 shrink-0"></span>
+                  <span class="font-bold text-[#111E20]">台大 EMBA 商學組</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#116859] mt-2 shrink-0"></span>
+                  <span>美國 Arizona State University 互動多媒體設計</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#116859] font-black mt-0.5">▪</span>
+                  <span>北科大 工業設計</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bottom Card: Expert Teaching & Corporate Training Experience -->
+          <div class="flex-1 rounded-[24px] bg-white border border-[#E2E5DF] p-6 sm:p-7 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ECEEE9] pb-3.5">
+              <div>
+                <span class="text-[11px] font-extrabold text-[#116859] uppercase tracking-widest">EXPERT LECTURES &amp; CORPORATE TRAINING</span>
+                <h4 class="text-lg sm:text-xl font-black text-[#111E20]">專家授課經歷</h4>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[#F4F6F1] border border-[#DCE0DA] text-xs font-bold text-[#116859] self-start sm:self-center">
+                企業內訓 × EMBA 業師 × 國家級人才培育
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-[13.5px] text-[#2A373A] font-medium">
+              <div class="p-3 rounded-xl bg-[#F8F9F5] border border-[#E6E8E2] flex items-start gap-2.5">
+                <span class="text-[#116859] font-black shrink-0">▪</span>
+                <span class="font-bold text-[#111E20]">CPC 生產力中心 經營管理顧問師班 / 中小企業成長創價能量 講師</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F8F9F5] border border-[#E6E8E2] flex items-start gap-2.5">
+                <span class="text-[#116859] font-black shrink-0">•</span>
+                <span>台大 EMBA / 長榮 EMBA / 北科大 / 政大 / 世新 業師</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F8F9F5] border border-[#E6E8E2] flex items-start gap-2.5">
+                <span class="text-[#116859] font-black shrink-0">•</span>
+                <span>2021 MarTech 行銷科技行銷長認證班 講師</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F8F9F5] border border-[#E6E8E2] flex items-start gap-2.5">
+                <span class="text-[#116859] font-black shrink-0">•</span>
+                <span>2021/2024/2025 T大使與產業尖兵 講師</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F8F9F5] border border-[#E6E8E2] flex items-start gap-2.5">
+                <span class="text-[#116859] font-black shrink-0">•</span>
+                <span>2025-2026 新光人壽 AI 工具應用/AI指導員 企業內訓講師</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F8F9F5] border border-[#E6E8E2] flex items-start gap-2.5">
+                <span class="text-[#116859] font-black shrink-0">•</span>
+                <span>2026 英業達 流程改造與AI協作 企業內訓講師</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F8F9F5] border border-[#E6E8E2] flex items-start gap-2.5">
+                <span class="text-[#116859] font-black shrink-0">•</span>
+                <span>2026 聯經數位/阿聰師/六角國際 AI商業應用 企業內訓講師</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F8F9F5] border border-[#E6E8E2] flex items-start gap-2.5">
+                <span class="text-[#116859] font-black shrink-0">•</span>
+                <span>2026 國軍軍官管理課程 培訓講師</span>
+              </div>
+              <div class="md:col-span-2 p-3 rounded-xl bg-[#EFF5F2] border border-[#C8DED4] flex items-start gap-2.5">
+                <span class="text-[#116859] font-black shrink-0">•</span>
+                <span class="font-bold text-[#0F1D21]">2026 公寓大廈管理商業同業公會 AI產業應用 企業講師</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FLOATING BOTTOM-RIGHT WIDGET: TONY老師 AI小助理 (RESIZABLE + S/M/L FONT)
+       ========================================================= -->
+  <div id="tony-assistant-dialog"
+       style="width: 400px; height: 540px;"
+       class="hidden fixed bottom-20 right-4 sm:right-6 z-50 max-w-[calc(100vw-1.5rem)] max-h-[calc(100vh-6.5rem)] rounded-[24px] bg-[#F6F6F2] border-2 border-[#116859] shadow-2xl flex flex-col tony-chat-font-md select-auto">
+
+    <!-- Top-Left Corner Drag Resize Handle (左上角調整大小控制點) -->
+    <div id="tony-chat-resizer"
+         title="按住左上角拖曳可自由調整對話框大小"
+         class="tl-resize-handle absolute -top-2.5 -left-2.5 z-20 w-8 h-8 rounded-tl-2xl rounded-br-xl bg-[#D9F382] hover:bg-[#e5fa9e] border-2 border-[#0F1D21] shadow-md flex items-center justify-center group transition-transform hover:scale-105">
+      <svg class="w-3.5 h-3.5 text-[#0F1D21]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M3 11L11 3M3 6L6 3M7 12L12 7" />
+      </svg>
+      <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-9 top-0 px-2.5 py-1 rounded-lg bg-[#0F1D21] text-[#D9F382] text-[11px] font-bold whitespace-nowrap shadow-lg border border-[#243B42]">
+        ↖ 拖曳調整視窗大小
+      </span>
+    </div>
+
+    <!-- Dialog Header -->
+    <div class="px-4 pt-3.5 pb-3 rounded-t-[22px] bg-[#0F1D21] text-white border-b border-[#20353B] flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0 pl-2">
+        <img
+          src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+          alt="TONY老師 AI小助理"
+          onerror="this.onerror=null;this.src='https://placehold.co/72x72/0F1D21/D9F382?text=TONY';"
+          class="w-9 h-9 rounded-full object-cover border-2 border-[#D9F382] shrink-0"
+        />
+        <div class="min-w-0">
+          <div class="font-black text-sm text-white truncate flex items-center gap-1.5">
+            <span>TONY老師 AI小助理</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-[#26C485] font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#26C485] animate-pulse"></span>
+            <span class="truncate">gemini-helium 即時對談</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Font Size Switcher (小 / 中 / 大) + Actions -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center bg-[#182C32] border border-[#2B464E] rounded-xl p-0.5" role="group" aria-label="對話字級切換">
+          <button type="button" id="chat-font-btn-sm" onclick="setTonyChatFontSize('sm')" class="px-2 py-1 rounded-lg text-[11px] font-bold text-[#9AB0B4] hover:text-white transition cursor-pointer" title="小字級">
+            小
+          </button>
+          <button type="button" id="chat-font-btn-md" onclick="setTonyChatFontSize('md')" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-[#D9F382] text-[#0F1D21] transition cursor-pointer" title="中字級">
+            中
+          </button>
+          <button type="button" id="chat-font-btn-lg" onclick="setTonyChatFontSize('lg')" class="px-2 py-1 rounded-lg text-[11px] font-bold text-[#9AB0B4] hover:text-white transition cursor-pointer" title="大字級">
+            大
+          </button>
+        </div>
+
+        <button type="button" onclick="clearTonyAssistantChat()" class="p-1.5 rounded-xl bg-[#182C32] hover:bg-[#223B43] text-[#9AB0B4] hover:text-white transition cursor-pointer" title="清除對話紀錄">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <button type="button" onclick="toggleTonyAssistant(false)" class="p-1.5 rounded-xl bg-[#182C32] hover:bg-[#223B43] text-[#9AB0B4] hover:text-[#D9F382] transition cursor-pointer" title="收合視窗">
+          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Prompt Chips Bar -->
+    <div class="px-3.5 py-2 bg-white border-b border-[#E3E6DF] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+      <button type="button" onclick="sendTonyAssistantMessage('請用3個重點介紹 TONY Studio 的跨域事業藍圖與核心價值')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#F2F5F0] hover:bg-[#E4ECE7] border border-[#D8E0DA] text-[11px] font-bold text-[#116859] transition cursor-pointer">
+        💡 藍圖3大重點
+      </button>
+      <button type="button" onclick="sendTonyAssistantMessage('企業想導入 AI，該如何運用 TONY 老師的人機協作三部曲？')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#F2F5F0] hover:bg-[#E4ECE7] border border-[#D8E0DA] text-[11px] font-bold text-[#116859] transition cursor-pointer">
+        🚀 人機協作導入
+      </button>
+      <button type="button" onclick="sendTonyAssistantMessage('請問 TONY 楊文澤顧問提供哪些企業內訓、顧問或 AI Skill 合作方案？')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#F2F5F0] hover:bg-[#E4ECE7] border border-[#D8E0DA] text-[11px] font-bold text-[#116859] transition cursor-pointer">
+        🤝 內訓與顧問合作
+      </button>
+    </div>
+
+    <!-- Scrollable Chat Messages Area -->
+    <div id="tony-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3.5"></div>
+
+    <!-- Chat Input Footer -->
+    <div class="p-3 bg-white border-t border-[#E3E6DF] rounded-b-[22px] shrink-0">
+      <div class="flex items-end gap-2">
+        <textarea
+          id="tony-chat-input"
+          rows="2"
+          placeholder="詢問 TONY老師 AI小助理任何藍圖、方法論或企業轉型問題... (Enter 發送)"
+          onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendTonyAssistantMessage(); }"
+          class="chat-scalable-text flex-1 rounded-xl bg-[#F6F6F2] border border-[#D5DAD3] focus:border-[#116859] focus:bg-white focus:outline-none px-3 py-2 text-[#111E20] placeholder-[#7A878A] resize-none"
+        ></textarea>
+        <button
+          type="button"
+          id="btn-tony-chat-send"
+          onclick="sendTonyAssistantMessage()"
+          class="h-10 px-3.5 rounded-xl bg-[#116859] hover:bg-[#0E5649] text-white font-extrabold text-xs shadow-sm transition inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+        >
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>發送</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Bottom-Right Trigger Pill: TONY老師 AI小助理 -->
+  <button
+    type="button"
+    id="tony-assistant-fab"
+    onclick="toggleTonyAssistant()"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-[#0F1D21] hover:bg-[#16292E] text-white shadow-2xl border border-[#243B42] transition group cursor-pointer"
+  >
+    <div class="relative shrink-0">
+      <img
+        src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+        alt="TONY老師 AI小助理"
+        onerror="this.onerror=null;this.src='https://placehold.co/72x72/0F1D21/D9F382?text=TONY';"
+        class="w-9 h-9 rounded-full object-cover border-2 border-[#D9F382]"
+      />
+      <span class="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#26C485] border-2 border-[#0F1D21]"></span>
+    </div>
+    <div class="text-left leading-tight whitespace-nowrap">
+      <div class="text-xs font-extrabold text-white group-hover:text-[#D9F382] transition">TONY老師 AI小助理</div>
+      <div id="tony-fab-subtext" class="text-[10px] font-semibold text-[#26C485]">點擊開啟對話 · 可調大小與字級</div>
+    </div>
+  </button>
+
+  <!-- Footer & Copyright Declaration -->
+  <footer class="border-t border-[#E1E4DD] bg-white py-8 mt-14 pb-24 sm:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#526063]">
+        <div class="flex items-center gap-2.5">
+          <img
+            src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
+            alt="TONY Studio Logo"
+            onerror="this.onerror=null;this.src='https://placehold.co/48x48/116859/FFFFFF?text=TS';"
+            class="w-7 h-7 rounded-lg object-contain bg-white border border-[#E3E6DF] p-0.5"
+          />
+          <span class="font-black text-sm text-[#111E20]">TONY Studio</span>
+          <span>·</span>
+          <span class="font-semibold text-[#116859]">Human Insight, AI Amplified.</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#section-creator" class="font-bold text-[#2A373A] hover:text-[#116859] transition">平台創作者：TONY 楊文澤 顧問</a>
+          <span id="footer-uid" class="font-mono text-[11px] text-[#7A878A]"></span>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-[#ECEEE9] text-center text-xs sm:text-[13px] font-semibold text-[#3C4A4D]">
+        © 2026 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       BACKEND CMS DRAWER / MODAL
+       ========================================================= -->
+  <div id="cms-modal" class="fixed inset-0 z-50 hidden">
+    <!-- Backdrop -->
+    <div onclick="closeCMSModal()" class="absolute inset-0 bg-[#0F1D21]/60 backdrop-blur-sm"></div>
+
+    <!-- Drawer Panel -->
+    <div class="relative ml-auto w-full max-w-4xl h-full bg-[#F6F6F2] border-l border-[#DCDFD9] shadow-2xl flex flex-col text-[#111E20]">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-[#E2E5DF] flex items-center justify-between bg-white">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#116859] flex items-center justify-center text-white shrink-0">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-base sm:text-lg text-[#111E20]">TONY Studio 藍圖雲端後台管理系統 (CMS)</h3>
+            <p class="text-xs text-[#526063]">所有變更儲存後將即時同步至雲端資料庫並更新前台架構圖</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCMSModal()" class="p-2 rounded-xl bg-[#F2F4EF] hover:bg-[#E5E8E1] text-[#2A373A] cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- CMS Tabs -->
+      <div class="px-6 pt-2 border-b border-[#E2E5DF] bg-white flex items-center gap-2 overflow-x-auto text-xs sm:text-sm no-scrollbar">
+        <button type="button" onclick="switchCMSTab('ecosystem')" id="cms-tab-ecosystem" class="cms-tab-btn px-4 py-2.5 border-b-2 border-[#116859] text-[#116859] font-extrabold whitespace-nowrap cursor-pointer">
+          1. 跨域藍圖與夥伴
+        </button>
+        <button type="button" onclick="switchCMSTab('philosophy')" id="cms-tab-philosophy" class="cms-tab-btn px-4 py-2.5 border-b-2 border-transparent text-[#526063] hover:text-[#111E20] font-semibold whitespace-nowrap cursor-pointer">
+          2. 核心哲學與方法論
+        </button>
+        <button type="button" onclick="switchCMSTab('bmc')" id="cms-tab-bmc" class="cms-tab-btn px-4 py-2.5 border-b-2 border-transparent text-[#526063] hover:text-[#111E20] font-semibold whitespace-nowrap cursor-pointer">
+          3. 商業模式畫布 (9宮格)
+        </button>
+        <button type="button" onclick="switchCMSTab('diagrams')" id="cms-tab-diagrams" class="cms-tab-btn px-4 py-2.5 border-b-2 border-transparent text-[#526063] hover:text-[#111E20] font-semibold whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="wand-2" class="w-3.5 h-3.5 text-[#116859]"></i> 4. Mermaid 圖表與 AI 繪圖
+        </button>
+        <button type="button" onclick="switchCMSTab('history')" id="cms-tab-history" class="cms-tab-btn px-4 py-2.5 border-b-2 border-transparent text-[#526063] hover:text-[#111E20] font-semibold whitespace-nowrap cursor-pointer">
+          5. 版本紀錄與備份
+        </button>
+      </div>
+
+      <!-- CMS Scrollable Form Body -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+
+        <!-- TAB 1: Ecosystem & Basic Positioning -->
+        <div id="cms-panel-ecosystem" class="cms-panel space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">藍圖副標題 / 系列名稱</label>
+              <input id="edit-title" type="text" class="w-full rounded-xl bg-white border border-[#D5DAD3] px-3.5 py-2.5 text-sm text-[#111E20]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">架構師頭銜與署名</label>
+              <input id="edit-architect" type="text" class="w-full rounded-xl bg-white border border-[#D5DAD3] px-3.5 py-2.5 text-sm text-[#111E20]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#2A373A] mb-1.5">核心價值宣言（顯示於首頁螢光綠底線重點）</label>
+            <input id="edit-core-value" type="text" class="w-full rounded-xl bg-white border border-[#D5DAD3] px-3.5 py-2.5 text-sm text-[#111E20]" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">四大跨域專業支柱（每行一項）</label>
+              <textarea id="edit-pillars" rows="4" class="w-full rounded-xl bg-white border border-[#D5DAD3] p-3 text-sm text-[#111E20]"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">TONY Studio 核心資產（每行一項）</label>
+              <textarea id="edit-core-assets" rows="4" class="w-full rounded-xl bg-white border border-[#D5DAD3] p-3 text-sm text-[#111E20]"></textarea>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-[#2A373A]">策略合作夥伴與價值鏈設定</label>
+              <button type="button" onclick="addPartnerRow()" class="px-3 py-1.5 rounded-lg bg-[#116859] hover:bg-[#0E5649] text-white font-bold text-xs cursor-pointer">
+                + 新增策略夥伴
+              </button>
+            </div>
+            <div id="edit-partners-container" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Philosophy & Methodology -->
+        <div id="cms-panel-philosophy" class="cms-panel hidden space-y-5">
+          <div>
+            <label class="block text-xs font-bold text-[#2A373A] mb-1.5">時代核心提問</label>
+            <input id="edit-philo-question" type="text" class="w-full rounded-xl bg-white border border-[#D5DAD3] px-3.5 py-2.5 text-sm text-[#111E20]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#2A373A] mb-1.5">核心哲學金句</label>
+            <input id="edit-philo-quote" type="text" class="w-full rounded-xl bg-white border border-[#D5DAD3] px-3.5 py-2.5 text-sm text-[#111E20]" />
+          </div>
+
+          <div class="space-y-3">
+            <label class="block text-xs font-extrabold text-[#116859]">三大應用場域反思（學習 / 工作 / 創作）</label>
+            <div id="edit-inquiries-container" class="space-y-3"></div>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <label class="block text-xs font-extrabold text-[#116859]">價值重塑三步驟方法論</label>
+            <div id="edit-steps-container" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Business Model Canvas 9 Blocks -->
+        <div id="cms-panel-bmc" class="cms-panel hidden space-y-5">
+          <div class="p-3.5 rounded-xl bg-[#E7EFEA] border border-[#C5DDD2] text-xs font-medium text-[#115E50]">
+            提示：每個區塊支援多行項目輸入（每行代表一項條目）。「價值主張」則為核心論述段落。
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-[#116859] mb-1.5">價值主張 (Value Propositions)</label>
+            <textarea id="edit-bmc-valueProp" rows="3" class="w-full rounded-xl bg-white border-2 border-[#116859]/40 p-3 text-sm text-[#111E20]"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">潛在夥伴（格式：名稱｜角色說明，每行一筆）</label>
+              <textarea id="edit-bmc-partners" rows="4" class="w-full rounded-xl bg-white border border-[#D5DAD3] p-3 text-sm text-[#111E20]"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">目標客群（每行一項）</label>
+              <textarea id="edit-bmc-segments" rows="4" class="w-full rounded-xl bg-white border border-[#D5DAD3] p-3 text-sm text-[#111E20]"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">關鍵活動（每行一項）</label>
+              <textarea id="edit-bmc-activities" rows="5" class="w-full rounded-xl bg-white border border-[#D5DAD3] p-3 text-sm text-[#111E20]"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">關鍵資源（每行一項）</label>
+              <textarea id="edit-bmc-resources" rows="5" class="w-full rounded-xl bg-white border border-[#D5DAD3] p-3 text-sm text-[#111E20]"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">客戶關係（每行一項）</label>
+              <textarea id="edit-bmc-relationships" rows="4" class="w-full rounded-xl bg-white border border-[#D5DAD3] p-3 text-sm text-[#111E20]"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">接觸通路（每行一項）</label>
+              <textarea id="edit-bmc-channels" rows="4" class="w-full rounded-xl bg-white border border-[#D5DAD3] p-3 text-sm text-[#111E20]"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-rose-700 mb-1.5">成本結構（每行一項）</label>
+              <textarea id="edit-bmc-costs" rows="5" class="w-full rounded-xl bg-white border border-[#D5DAD3] p-3 text-sm text-[#111E20]"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#116859] mb-1.5">收入來源（每行一項）</label>
+              <textarea id="edit-bmc-revenues" rows="5" class="w-full rounded-xl bg-white border border-[#D5DAD3] p-3 text-sm text-[#111E20]"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Mermaid Diagrams + AI Diagram Co-pilot -->
+        <div id="cms-panel-diagrams" class="cms-panel hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-[#0F1D21] text-white space-y-3">
+            <div class="flex items-center gap-2 text-xs font-extrabold text-[#D9F382]">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>AI Mermaid 圖表智慧編修助手（gemini-helium 自然語言改圖）</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <select id="ai-diagram-target" class="sm:col-span-4 rounded-xl bg-[#182C32] border border-[#2B464E] px-3 py-2.5 text-xs sm:text-sm text-white">
+                <option value="eco">圖1：跨域生態與核心資產架構圖</option>
+                <option value="philo">圖2：人機協作價值重塑三部曲</option>
+                <option value="flywheel">圖3：商業變現與資產複利飛輪圖</option>
+              </select>
+              <input id="ai-diagram-prompt" type="text" placeholder="例如：在跨域生態圖新增一個『新加坡企業顧問聯盟』節點連到產業需求..." class="sm:col-span-6 rounded-xl bg-[#182C32] border border-[#2B464E] px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-[#859CA0]" />
+              <button type="button" id="btn-ai-mermaid" onclick="generateMermaidWithAI()" class="sm:col-span-2 rounded-xl bg-[#D9F382] hover:bg-[#E5F99E] text-[#0F1D21] font-extrabold text-xs sm:text-sm py-2.5 px-3 transition cursor-pointer whitespace-nowrap">
+                AI 生成語法
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">圖 1：跨域夥伴生態與核心資產轉化架構圖 (Mermaid)</label>
+              <textarea id="edit-mermaid-eco" rows="7" class="w-full rounded-xl bg-[#0F1D21] border border-[#233940] p-3 text-xs font-mono text-[#D9F382]"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">圖 2：人機協作價值重塑三部曲流程圖 (Mermaid)</label>
+              <textarea id="edit-mermaid-philo" rows="6" class="w-full rounded-xl bg-[#0F1D21] border border-[#233940] p-3 text-xs font-mono text-[#D9F382]"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#2A373A] mb-1.5">圖 3：商業變現與知識資產複利飛輪圖 (Mermaid)</label>
+              <textarea id="edit-mermaid-flywheel" rows="6" class="w-full rounded-xl bg-[#0F1D21] border border-[#233940] p-3 text-xs font-mono text-[#D9F382]"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Version Snapshots & JSON Export -->
+        <div id="cms-panel-history" class="cms-panel hidden space-y-6">
+          <div class="p-4 rounded-2xl bg-white border border-[#E2E5DF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="font-bold text-sm text-[#111E20]">匯出 / 還原原始簡報預設值</h4>
+              <p class="text-xs text-[#526063] mt-0.5">您可以下載目前藍圖的 JSON 備份檔，或隨時一鍵還原至 TONY 老師初始簡報設定。</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="exportBlueprintJSON()" class="px-3.5 py-2 rounded-xl bg-[#F4F5F0] hover:bg-[#E7EAE2] text-[#111E20] text-xs font-bold border border-[#D5DAD3] cursor-pointer">
+                匯出 JSON 備份
+              </button>
+              <button type="button" onclick="resetToDefaultConfirm()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 cursor-pointer">
+                還原初始簡報內容
+              </button>
+            </div>
+          </div>
+
+          <div id="reset-confirm-box" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-300 flex items-center justify-between gap-4">
+            <span class="text-xs sm:text-sm font-semibold text-rose-800">確定要將雲端藍圖還原為初始簡報預設內容嗎？（系統仍會保留歷史版本紀錄）</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="document.getElementById('reset-confirm-box').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-xs font-bold text-slate-700 cursor-pointer">取消</button>
+              <button type="button" onclick="executeResetToDefault()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white cursor-pointer">確認還原</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#116859]">雲端歷史版本快照（點擊可載入回溯）</h4>
+            <div id="history-list-container" class="space-y-2.5">
+              <div class="text-xs text-[#7A878A] py-4 text-center">尚無歷史修改快照</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-[#E2E5DF] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <input id="edit-version-note" type="text" placeholder="選填版本備註（例：2026 Q4 新增企業訂閱方案）" class="w-full sm:w-72 rounded-xl bg-[#F6F6F2] border border-[#D5DAD3] px-3 py-2 text-xs text-[#111E20] placeholder-[#7A878A]" />
+        </div>
+        <div class="flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeCMSModal()" class="px-4 py-2.5 rounded-xl bg-[#F2F4EF] hover:bg-[#E5E8E1] text-[#2A373A] text-xs sm:text-sm font-bold cursor-pointer">
+            取消
+          </button>
+          <button type="button" id="btn-save-cms" onclick="saveCMSChanges()" class="px-5 py-2.5 rounded-xl bg-[#116859] hover:bg-[#0E5649] text-white font-bold text-xs sm:text-sm shadow-sm inline-flex items-center gap-2 cursor-pointer">
+            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+            <span>儲存並同步至雲端</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DUAL-MODE API KEY SETUP & STANDALONE DOWNLOAD GUIDE MODAL
+       ========================================================= -->
+  <div id="apikey-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <!-- Backdrop -->
+    <div onclick="closeApiKeyModal()" class="absolute inset-0 bg-[#0F1D21]/65 backdrop-blur-sm"></div>
+
+    <!-- Modal Card -->
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#F6F6F2] border border-[#DCE0DA] shadow-2xl text-[#111E20] flex flex-col">
+      <!-- Header -->
+      <div class="px-6 py-5 bg-white border-b border-[#E2E5DF] flex items-center justify-between gap-3 sticky top-0 z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-[#0F1D21] text-[#D9F382] flex items-center justify-center shrink-0">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-base sm:text-lg text-[#111E20]">AI 雙模金鑰設定與獨立網頁下載中心</h3>
+            <p class="text-xs text-[#526063]">支援預覽環境免金鑰直連，亦可綁定自訂金鑰並下載獨立 HTML 部署</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeApiKeyModal()" class="p-2 rounded-xl bg-[#F2F4EF] hover:bg-[#E5E8E1] text-[#2A373A] cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 space-y-6">
+        <!-- Current Mode Banner -->
+        <div class="p-4 rounded-2xl bg-[#0F1D21] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#9AB0B4]">CURRENT ENGINE STATUS</div>
+            <div id="apikey-modal-status" class="text-sm font-black text-[#D9F382]">
+              🟢 平台內建環境模式（免填金鑰即可直接執行 gemini-helium）
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-[#193338] border border-[#2C525A] text-xs font-mono text-white self-start sm:self-center shrink-0">
+            gemini-helium
+          </span>
+        </div>
+
+        <!-- STEP 1: Guide to Obtain Google AI Studio API Key -->
+        <div class="rounded-2xl bg-white border border-[#E2E5DF] p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#ECEEE9] pb-3.5">
+            <div>
+              <span class="text-[11px] font-extrabold text-[#116859] uppercase tracking-widest">STEP 01 · GET YOUR GEMINI API KEY</span>
+              <h4 class="text-base font-black text-[#111E20]">如何免費取得與下載您的專屬 Gemini API Key？</h4>
+            </div>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#116859] hover:bg-[#0E5649] text-white text-xs font-extrabold shadow-sm transition self-start sm:self-center shrink-0">
+              <span>前往 Google AI Studio 取得金鑰</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#F8F9F5] border border-[#E5E8E1] space-y-1">
+              <div class="font-black text-[#116859]">1. 開啟官方金鑰頁</div>
+              <p class="text-[#49575A] leading-relaxed">點擊上方按鈕開啟 <strong>Google AI Studio</strong> 並登入您的 Google 帳號。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F8F9F5] border border-[#E5E8E1] space-y-1">
+              <div class="font-black text-[#116859]">2. 建立 API Key</div>
+              <p class="text-[#49575A] leading-relaxed">點擊右上角藍色 <strong>「Create API key」</strong> 按鈕即可產生一組專屬金鑰。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F8F9F5] border border-[#E5E8E1] space-y-1">
+              <div class="font-black text-[#116859]">3. 複製並貼入下方</div>
+              <p class="text-[#49575A] leading-relaxed">複製以 <code class="px-1 py-0.5 rounded bg-[#E7ECE8] text-[#0F1D21] font-mono">AIza...</code> 開頭的金鑰字串，貼至下方欄位套用。</p>
+            </div>
+          </div>
+
+          <!-- API Key Input & Verification -->
+          <div class="space-y-3 pt-1">
+            <label class="block text-xs font-extrabold text-[#2A373A]">
+              自訂 Gemini API Key（選填：留空則自動使用預覽環境內建金鑰）
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1">
+                <input id="custom-apikey-input" type="password" placeholder="貼上 AIzaSy... 開頭的 Gemini API Key" class="w-full rounded-xl bg-[#F8F9F5] border border-[#D5DAD3] focus:border-[#116859] focus:bg-white focus:outline-none pl-3.5 pr-10 py-2.5 text-xs sm:text-sm font-mono text-[#111E20]" />
+                <button type="button" onclick="toggleApiKeyVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#526063] hover:text-[#111E20] cursor-pointer" title="顯示/隱藏金鑰">
+                  <i id="apikey-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <button type="button" id="btn-test-apikey" onclick="testCustomApiKey()" class="px-4 py-2.5 rounded-xl bg-[#F2F4EF] hover:bg-[#E4E8DF] border border-[#D5DAD3] text-[#111E20] text-xs font-bold transition cursor-pointer shrink-0">
+                測試連線
+              </button>
+              <button type="button" onclick="saveCustomApiKey()" class="px-4 py-2.5 rounded-xl bg-[#0F1D21] hover:bg-[#1A3036] text-[#D9F382] text-xs font-extrabold transition cursor-pointer shrink-0">
+                套用金鑰
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-[#526063]">
+              <span id="apikey-test-feedback">提示：若您已登入雲端，金鑰將安全加密綁定於您的個人專屬雲端設定路徑。</span>
+              <button type="button" onclick="clearCustomApiKey()" class="text-rose-700 hover:underline font-bold cursor-pointer shrink-0 ml-2">
+                清除並改回內建模式
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Download Standalone HTML Webpage Guide -->
+        <div class="rounded-2xl bg-white border border-[#E2E5DF] p-5 space-y-4">
+          <div class="border-b border-[#ECEEE9] pb-3.5">
+            <span class="text-[11px] font-extrabold text-[#116859] uppercase tracking-widest">STEP 02 · DOWNLOAD STANDALONE WEBPAGE</span>
+            <h4 class="text-base font-black text-[#111E20]">一鍵下載獨立部署版網頁 (.html) 與備份檔</h4>
+            <p class="text-xs text-[#526063] mt-1 leading-relaxed">
+              系統會自動將您目前最新編輯的<strong>跨域藍圖、Mermaid 架構圖與九宮格商業模式畫布</strong>完整封裝進單一 <code class="px-1.5 py-0.5 rounded bg-[#F0F2ED] font-mono">.html</code> 檔案中，下載後可直接於個人電腦雙擊開啟，或上傳至 Firebase Hosting / GitHub Pages / 公司網站獨立運行。
+            </p>
+          </div>
+
+          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#FDF6E2] border border-[#F1D899] text-xs text-[#7C4E0F] cursor-pointer select-none">
+            <input type="checkbox" id="chk-bake-apikey" class="w-4 h-4 mt-0.5 accent-[#116859] rounded cursor-pointer shrink-0" />
+            <span><strong>連同上方自訂 API Key 寫入下載的 HTML 檔</strong>（僅建議於您個人電腦離線展示時勾選；若要公開部署至網站，請勿勾選，改於開啟網頁後再貼上金鑰以確保安全）。</span>
+          </label>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="downloadStandaloneHTML()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#116859] hover:bg-[#0E5649] text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>下載獨立版完整網頁 (.html)</span>
+            </button>
+            <button type="button" onclick="exportBlueprintJSON()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#F4F5F0] hover:bg-[#E7EAE2] text-[#111E20] border border-[#D5DAD3] text-xs sm:text-sm font-bold transition cursor-pointer">
+              <i data-lucide="file-json" class="w-4 h-4 text-[#116859]"></i>
+              <span>下載藍圖資料備份 (.json)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION MODULE SCRIPT (FIREBASE + MERMAID + GEMINI-HELIUM)
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // 1. DEFAULT BLUEPRINT DATA (FROM TONY STUDIO 3-SLIDE PPTX)
+    // =========================================================
+    const DEFAULT_BLUEPRINT = {
+      title: "TONY Studio 的跨域事業藍圖",
+      architect: "楊文澤（TONY 老師） AI 人機協作與創新架構師",
+      coreValue: "把人的洞察轉化為 AI 工作系統",
+      pillars: [
+        "設計與品牌行銷",
+        "企業經營與策略",
+        "AI 工作系統開發",
+        "教學與方法研究"
+      ],
+      coreAssets: [
+        "原創決策方法論",
+        "產業 AI 應用系統",
+        "跨產業實證案例"
+      ],
+      partners: [
+        {
+          name: "智商戰 SMEbig",
+          role: "跨產業顧問與培訓",
+          outputs: "產業需求、實務案例"
+        },
+        {
+          name: "龍華科技大學",
+          role: "產學合作與教學研究",
+          outputs: "培訓方法、導入方法"
+        },
+        {
+          name: "卡爾吉特",
+          role: "品牌定位與提案策略",
+          outputs: "產業需求、導入方法、實務案例"
+        }
+      ],
+      philosophy: {
+        mainQuestion: "AI 進步這麼快，我們該怎麼跟它一起工作？",
+        coreQuote: "發現問題與定義問題，往往比解決問題更重要。",
+        inquiries: [
+          {
+            domain: "學習",
+            icon: "book-open",
+            question: "AI 能直接給答案，怎麼用它練習思考？"
+          },
+          {
+            domain: "工作",
+            icon: "briefcase",
+            question: "AI 能執行任務，哪些決定該由人來做？"
+          },
+          {
+            domain: "創作",
+            icon: "pen-tool",
+            question: "AI 能生成作品，怎麼讓它表達我的觀點？"
+          }
+        ],
+        steps: [
+          {
+            title: "發現與定義問題",
+            desc: "從顧客體驗與經營目標的落差，釐清誰遇到什麼困難、為何值得解決。"
+          },
+          {
+            title: "重新定義可能",
+            desc: "當 AI 改變成本與能力的限制，哪些曾經放棄的構想值得重啟？"
+          },
+          {
+            title: "重新設計分工",
+            desc: "哪些判斷必須由人負責？AI 能讓團隊提供哪些過去做不到的服務？"
+          }
+        ]
+      },
+      bmc: {
+        valueProp: "我們協助客戶找出並定義值得解決的問題，透過人與 AI 協作，把專業洞察轉化為經得起實務驗證的新做法。",
+        partners: [
+          "智商戰 SMEbig｜跨產業需求媒合",
+          "龍華科技大學｜產學與教學研究",
+          "卡爾吉特｜品牌策略與試點"
+        ],
+        activities: [
+          "跨域研究與趨勢洞察",
+          "原創方法論研發",
+          "AI 應用系統開發",
+          "企業輔導與場域實證",
+          "品牌知識經營與傳播"
+        ],
+        resources: [
+          "原創決策方法論",
+          "產業 AI 應用系統",
+          "跨產業實證案例"
+        ],
+        relationships: [
+          "策略共創工作坊",
+          "共同試辦與檢討",
+          "定期檢視成效，共定下一步"
+        ],
+        channels: [
+          "官網與案例文章",
+          "FB 與 YouTube",
+          "公開課與夥伴轉介"
+        ],
+        segments: [
+          "企業經營者與決策者",
+          "專業工作者、顧問與講師",
+          "教育與人才培育機構"
+        ],
+        costs: [
+          "專業研究與方法論研發",
+          "AI 平台訂閱、API 與基礎設施",
+          "Skill、應用系統與數位產品開發維護",
+          "品牌經營、內容創作與市場推廣",
+          "專案執行、人力與外部專業合作"
+        ],
+        revenues: [
+          "策略顧問與企業轉型專案",
+          "企業內訓與專業人才培育",
+          "AI Skill、方法論與智慧資產授權",
+          "AI 應用系統與數位產品訂閱"
+        ]
+      },
+      diagrams: {
+        eco: `flowchart LR
+  subgraph PILLARS["四大跨域專業底蘊"]
+    D1["設計與品牌行銷"]
+    D2["企業經營與策略"]
+    D3["AI 工作系統開發"]
+    D4["教學與方法研究"]
+  end
+
+  CORE["TONY Studio 核心樞紐<br/>把人的洞察轉化為 AI 工作系統"]
+  D1 & D2 & D3 & D4 --> CORE
+
+  subgraph PARTNERS["三大策略場域夥伴"]
+    P1["智商戰 SMEbig<br/>跨產業顧問與培訓"]
+    P2["龍華科技大學<br/>產學合作與教學研究"]
+    P3["卡爾吉特<br/>品牌定位與提案策略"]
+  end
+
+  CORE --> P1 & P2 & P3
+
+  subgraph FACTORS["實務淬鍊要素"]
+    F1["產業需求"]
+    F2["培訓方法"]
+    F3["導入方法"]
+    F4["實務案例"]
+  end
+
+  P1 --> F1 & F4
+  P2 --> F2 & F3
+  P3 --> F1 & F3 & F4
+
+  V(["彙整與驗證"])
+  F1 & F2 & F3 & F4 --> V
+
+  subgraph ASSETS["TONY Studio 核心資產"]
+    A1["原創決策方法論"]
+    A2["產業 AI 應用系統"]
+    A3["跨產業實證案例"]
+  end
+
+  V ==> A1 & A2 & A3
+
+  style CORE fill:#116859,stroke:#0E5649,color:#FFFFFF
+  style V fill:#D9F382,stroke:#116859,color:#0F1D21,stroke-width:2px
+  style A1 fill:#0F1D21,stroke:#116859,color:#FFFFFF
+  style A2 fill:#0F1D21,stroke:#116859,color:#FFFFFF
+  style A3 fill:#0F1D21,stroke:#116859,color:#FFFFFF`,
+
+        philo: `flowchart LR
+  Q(["核心哲學<br/>Human Insight, AI Amplified."]) --> S1
+  S1["STEP 1｜發現與定義問題<br/>釐清體驗與目標落差"] --> S2["STEP 2｜重新定義可能<br/>突破成本限制重啟構想"]
+  S2 --> S3["STEP 3｜重新設計分工<br/>人做關鍵判斷・AI 放大服務"]
+  S3 -. "實務驗證回饋循環" .-> S1
+
+  style Q fill:#D9F382,stroke:#116859,color:#0F1D21,font-weight:bold
+  style S1 fill:#FFFFFF,stroke:#116859,color:#111E20
+  style S2 fill:#FFFFFF,stroke:#116859,color:#111E20
+  style S3 fill:#0F1D21,stroke:#116859,color:#FFFFFF`,
+
+        flywheel: `flowchart LR
+  VP["核心價值主張<br/>定義問題 × 人機協作新做法"] --> R1["策略顧問與轉型專案"]
+  VP --> R2["企業內訓與人才培育"]
+  R1 & R2 --> ASSET["沉澱實證案例與原創方法論"]
+  ASSET --> R3["AI Skill 與智慧資產授權"]
+  ASSET --> R4["AI 應用系統與數位產品訂閱"]
+  R3 & R4 -. "經常性營收投入研發與品牌傳播" .-> VP
+
+  style VP fill:#0F1D21,stroke:#116859,color:#FFFFFF
+  style ASSET fill:#D9F382,stroke:#116859,color:#0F1D21
+  style R3 fill:#116859,stroke:#0E5649,color:#FFFFFF
+  style R4 fill:#116859,stroke:#0E5649,color:#FFFFFF`
+      },
+      updatedAt: "初始藍圖版本"
+    };
+
+    // =========================================================
+    // 2. STATE & FIREBASE CLOUD INITIALIZATION
+    // =========================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'tony-studio-blueprint-app';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isCloudConnected = false;
+    let currentBlueprint = JSON.parse(JSON.stringify(DEFAULT_BLUEPRINT));
+    let versionHistory = [];
+    let customApiKey = '';
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#FFFFFF',
+        primaryTextColor: '#111E20',
+        primaryBorderColor: '#116859',
+        lineColor: '#116859',
+        secondaryColor: '#E9EFEA',
+        tertiaryColor: '#F4F5F0',
+        clusterBkg: '#F1F4EE',
+        clusterBorder: '#CBD5CE',
+        fontFamily: 'Inter, Noto Sans TC, sans-serif'
+      },
+      securityLevel: 'loose',
+      flowchart: {
+        curve: 'basis',
+        padding: 16
+      }
+    });
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        success: 'bg-[#0F1D21] border-[#116859] text-[#D9F382]',
+        error: 'bg-rose-950 border-rose-500/50 text-rose-100',
+        info: 'bg-[#0F1D21] border-[#29434A] text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+    window.showToast = showToast;
+
+    async function initCloudBackend() {
+      const syncDot = document.getElementById('sync-dot');
+      const syncText = document.getElementById('sync-text');
+
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+          if (syncText) syncText.textContent = '預覽模式已就緒';
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        // RULE 3: Auth BEFORE Queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        const uidLabel = document.getElementById('footer-uid');
+        if (uidLabel) uidLabel.textContent = `維護者識別碼: ${currentUser.uid}`;
+
+        // RULE 1: Strict Paths
+        const blueprintDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'blueprint_state', 'active_v1');
+        const historyColRef = collection(db, 'artifacts', appId, 'public', 'data', 'blueprint_history');
+        const privateKeyDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'api_config');
+
+        // Load user's private custom API key if previously saved in Firestore
+        onSnapshot(
+          privateKeyDocRef,
+          (keySnap) => {
+            if (keySnap.exists() && keySnap.data()?.geminiApiKey) {
+              customApiKey = String(keySnap.data().geminiApiKey).trim();
+              updateApiKeyStatusUI();
+            }
+          },
+          (err) => {
+            console.warn('Private settings sync skipped:', err);
+          }
+        );
+
+        onSnapshot(
+          blueprintDocRef,
+          async (snap) => {
+            isCloudConnected = true;
+            if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-[#10B981] shrink-0';
+            if (syncText) syncText.textContent = '雲端已同步';
+
+            if (snap.exists()) {
+              const cloudData = snap.data();
+              currentBlueprint = {
+                ...DEFAULT_BLUEPRINT,
+                ...cloudData,
+                philosophy: { ...DEFAULT_BLUEPRINT.philosophy, ...(cloudData.philosophy || {}) },
+                bmc: { ...DEFAULT_BLUEPRINT.bmc, ...(cloudData.bmc || {}) },
+                diagrams: { ...DEFAULT_BLUEPRINT.diagrams, ...(cloudData.diagrams || {}) }
+              };
+              renderAll();
+            } else {
+              const seeded = {
+                ...DEFAULT_BLUEPRINT,
+                updatedAt: new Date().toLocaleString('zh-TW', { hour12: false })
+              };
+              await setDoc(blueprintDocRef, seeded);
+            }
+          },
+          (err) => {
+            console.warn('Firestore blueprint sync warning:', err);
+            if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+            if (syncText) syncText.textContent = '離線快取模式';
+          }
+        );
+
+        // RULE 2: Simple collection query, sort in memory
+        onSnapshot(
+          historyColRef,
+          (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (b.timestampMs || 0) - (a.timestampMs || 0));
+            versionHistory = list;
+            renderHistoryList();
+          },
+          (err) => {
+            console.warn('Firestore history sync warning:', err);
+          }
+        );
+      } catch (err) {
+        console.warn('Cloud init fallback:', err);
+        if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
+        if (syncText) syncText.textContent = '本機預覽模式';
+      }
+    }
+
+    // =========================================================
+    // 3. UI & MERMAID RENDERING ENGINE
+    // =========================================================
+    function adaptMermaidPalette(rawCode = '') {
+      return String(rawCode)
+        .replace(/fill:#F59E0B,stroke:#FBBF24,color:#0B1120/gi, 'fill:#D9F382,stroke:#116859,color:#0F1D21')
+        .replace(/fill:#1E293B,stroke:#6366F1,color:#F8FAFC/gi, 'fill:#0F1D21,stroke:#116859,color:#FFFFFF')
+        .replace(/fill:#1E293B,stroke:#38BDF8,color:#F8FAFC/gi, 'fill:#FFFFFF,stroke:#116859,color:#111E20')
+        .replace(/fill:#1E293B,stroke:#818CF8,color:#F8FAFC/gi, 'fill:#FFFFFF,stroke:#116859,color:#111E20')
+        .replace(/fill:#1E293B,stroke:#F59E0B,color:#F8FAFC/gi, 'fill:#0F1D21,stroke:#116859,color:#FFFFFF')
+        .replace(/fill:#312E81,stroke:#818CF8,color:#FFFFFF/gi, 'fill:#0F1D21,stroke:#116859,color:#FFFFFF')
+        .replace(/fill:#064E3B,stroke:#10B981,color:#ECFDF5/gi, 'fill:#116859,stroke:#0E5649,color:#FFFFFF');
+    }
+
+    async function renderMermaidDiagram(key, code, containerId, rawId) {
+      const container = document.getElementById(containerId);
+      const harmonizedCode = adaptMermaidPalette(code);
+      const rawEl = document.getElementById(rawId);
+      if (rawEl) rawEl.textContent = harmonizedCode;
+      if (!container) return;
+
+      try {
+        const uniqueId = `mermaid-${key}-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+        const { svg } = await mermaid.render(uniqueId, harmonizedCode);
+        container.innerHTML = svg;
+      } catch (err) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 space-y-1.5 max-w-lg text-center">
+            <div class="font-bold">Mermaid 語法解析失敗</div>
+            <p class="text-rose-600">請於後台檢查節點括號或引號，或使用「AI 修改架構圖」自動修復語法。</p>
+          </div>
+        `;
+      }
+    }
+
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      document.getElementById('hero-title').textContent = currentBlueprint.title;
+      document.getElementById('hero-architect').textContent = currentBlueprint.architect;
+      document.getElementById('hero-core-value').textContent = currentBlueprint.coreValue;
+      document.getElementById('last-updated-label').textContent = currentBlueprint.updatedAt || '即時同步';
+
+      // 4 Pillars
+      const pillarIcons = ['palette', 'trending-up', 'cpu', 'graduation-cap'];
+      document.getElementById('pillars-grid').innerHTML = (currentBlueprint.pillars || []).map((p, idx) => `
+        <div class="p-3.5 rounded-xl bg-white border border-[#E2E5DF] hover:border-[#116859] shadow-sm transition flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-black text-[#116859]">0${idx + 1}</span>
+            <i data-lucide="${pillarIcons[idx % pillarIcons.length]}" class="w-4 h-4 text-[#116859]"></i>
+          </div>
+          <span class="text-xs sm:text-[13px] font-bold text-[#111E20]">${escapeHTML(p)}</span>
+        </div>
+      `).join('');
+
+      // Right Hero Dark Forest Card: Combine Core Assets + Strategic Partners
+      const assetSubtitles = [
+        '系統化提問 × 顧客體驗與經營目標落差定錨',
+        '人機協作流程 × 可落地企業級 AI 工作流引擎',
+        '跨領域企業輔導 × 經得起市場檢驗的標竿實績'
+      ];
+      const combinedMatrixItems = [
+        ...(currentBlueprint.coreAssets || []).map((a, idx) => ({
+          title: `核心資產｜${a}`,
+          sub: assetSubtitles[idx] || 'TONY Studio 彙整與場域驗證核心資產',
+          done: true,
+          href: '#section-bmc'
+        })),
+        ...(currentBlueprint.partners || []).map((pt) => ({
+          title: `${pt.name}｜${pt.role}`,
+          sub: `實證貢獻：${pt.outputs}`,
+          done: false,
+          href: '#section-architecture'
+        }))
+      ];
+
+      document.getElementById('core-assets-list').innerHTML = combinedMatrixItems.map((item, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const badgeHTML = item.done
+          ? `<span class="shrink-0 px-2.5 py-1 rounded-full bg-[#D9F382] text-[#0F1D21] text-[11px] font-extrabold whitespace-nowrap">✓ 已驗證</span>`
+          : `<a href="${item.href}" class="shrink-0 px-2.5 py-1 rounded-full bg-[#1B2F35] hover:bg-[#264149] text-[#C8D7DA] text-[11px] font-bold transition whitespace-nowrap">檢視 →</a>`;
+
+        return `
+          <div class="py-3.5 first:pt-1 last:pb-1 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black text-[#D9F382] font-mono">${num}</span>
+                <h4 class="text-sm font-bold text-white truncate">${escapeHTML(item.title)}</h4>
+              </div>
+              <p class="text-xs text-[#8FA5A9] truncate mt-0.5 pl-6">${escapeHTML(item.sub)}</p>
+            </div>
+            ${badgeHTML}
+          </div>
+        `;
+      }).join('');
+
+      // Partners Detail Cards
+      document.getElementById('partners-cards-grid').innerHTML = (currentBlueprint.partners || []).map((pt, idx) => `
+        <div class="p-5 rounded-2xl bg-[#F8F9F5] border border-[#E3E6DF] hover:border-[#116859] transition space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-[#0F1D21] text-[#D9F382] font-mono text-[11px] font-black">P0${idx + 1}</span>
+              <h4 class="font-black text-base text-[#111E20]">${escapeHTML(pt.name)}</h4>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E5ECE9] text-[#116859] shrink-0">策略夥伴</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#49575A] font-semibold">${escapeHTML(pt.role)}</p>
+          <div class="pt-2 border-t border-[#E3E6DF] flex items-center gap-1.5 text-xs font-bold text-[#116859]">
+            <i data-lucide="arrow-right-circle" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>關鍵貢獻：${escapeHTML(pt.outputs)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Section 2: Philosophy & Methodology
+      const philo = currentBlueprint.philosophy || DEFAULT_BLUEPRINT.philosophy;
+      document.getElementById('philo-main-question').textContent = philo.mainQuestion;
+      document.getElementById('philo-core-quote').textContent = `「${philo.coreQuote}」`;
+
+      document.getElementById('inquiries-grid').innerHTML = (philo.inquiries || []).map((inq, idx) => `
+        <div class="rounded-2xl bg-white border border-[#E2E5DF] p-6 hover:border-[#116859] shadow-sm transition group">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#E7EFEA] border border-[#CBE0D6] flex items-center justify-center text-[#116859] group-hover:bg-[#116859] group-hover:text-white transition">
+                <i data-lucide="${escapeHTML(inq.icon || 'sparkles')}" class="w-5 h-5"></i>
+              </div>
+              <span class="text-lg font-black text-[#111E20]">${escapeHTML(inq.domain)}</span>
+            </div>
+            <span class="text-xs font-black font-mono text-[#9AA6A8]">0${idx + 1}</span>
+          </div>
+          <p class="text-sm sm:text-[15px] text-[#3C4A4D] font-semibold leading-relaxed">${escapeHTML(inq.question)}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('methodology-steps-list').innerHTML = (philo.steps || []).map((st, i) => `
+        <div class="p-4 rounded-2xl bg-[#F8F9F5] border border-[#E5E8E1] flex items-start gap-3.5">
+          <div class="w-7 h-7 rounded-full bg-[#0F1D21] text-[#D9F382] font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+            0${i + 1}
+          </div>
+          <div>
+            <h4 class="font-black text-sm sm:text-base text-[#111E20]">${escapeHTML(st.title)}</h4>
+            <p class="text-xs sm:text-sm text-[#49575A] mt-1 leading-relaxed">${escapeHTML(st.desc)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Section 3: BMC
+      renderBMC();
+
+      // Render All 3 Mermaid Diagrams
+      renderMermaidDiagram('eco', currentBlueprint.diagrams.eco, 'mermaid-eco-container', 'mermaid-eco-raw');
+      renderMermaidDiagram('philo', currentBlueprint.diagrams.philo, 'mermaid-philo-container', 'mermaid-philo-raw');
+      renderMermaidDiagram('flywheel', currentBlueprint.diagrams.flywheel, 'mermaid-flywheel-container', 'mermaid-flywheel-raw');
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderBMCBlockHTML(title, subtitle, icon, items, accent = 'jade', isDarkCenter = false) {
+      if (isDarkCenter) {
+        return `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#9AB0B4]">${escapeHTML(subtitle)}</span>
+                <span class="w-7 h-7 rounded-lg bg-[#D9F382] text-[#0F1D21] flex items-center justify-center shrink-0">
+                  <i data-lucide="${icon}" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <h4 class="text-lg font-black text-white mt-1">${escapeHTML(title)}</h4>
+            </div>
+            <div class="my-auto py-5">
+              <p class="text-sm sm:text-[15px] font-bold text-white leading-relaxed">${escapeHTML(items)}</p>
+            </div>
+            <div class="pt-3 border-t border-[#21373D] text-[11px] font-bold text-[#D9F382] flex items-center justify-between gap-2">
+              <span>Human Insight, AI Amplified.</span>
+              <span class="px-2 py-0.5 rounded bg-[#1A3137] text-white shrink-0">核心樞紐</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const accentMap = {
+        jade: 'text-[#116859] bg-[#E7EFEA] border-[#C8DED4]',
+        forest: 'text-[#0F1D21] bg-[#E7EAE8] border-[#CFD5D2]',
+        rose: 'text-rose-700 bg-rose-50 border-rose-200',
+        amber: 'text-[#8F5B14] bg-[#FDF6E2] border-[#F1D899]'
+      };
+      const badgeStyle = accentMap[accent] || accentMap.jade;
+
+      const bodyHTML = `
+        <ul class="space-y-2 mt-3">
+          ${(items || []).map((item) => {
+            if (item.includes('｜')) {
+              const [head, tail] = item.split('｜');
+              return `<li class="p-2.5 rounded-xl bg-[#F8F9F5] border border-[#E5E8E1] text-xs">
+                <div class="font-extrabold text-[#111E20]">${escapeHTML(head)}</div>
+                <div class="text-[#526063] font-medium mt-0.5">${escapeHTML(tail)}</div>
+              </li>`;
+            }
+            return `<li class="flex items-start gap-2 text-xs sm:text-[13px] font-medium text-[#2A373A] leading-snug">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#116859] mt-1.5 shrink-0"></span>
+              <span>${escapeHTML(item)}</span>
+            </li>`;
+          }).join('')}
+        </ul>
+      `;
+
+      return `
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#7A878A]">${escapeHTML(subtitle)}</span>
+            <span class="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${badgeStyle}">
+              <i data-lucide="${icon}" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+          <h4 class="text-base font-black text-[#111E20] mt-1">${escapeHTML(title)}</h4>
+          ${bodyHTML}
+        </div>
+      `;
+    }
+
+    function renderBMC() {
+      const b = currentBlueprint.bmc || DEFAULT_BLUEPRINT.bmc;
+      document.getElementById('bmc-partners').innerHTML = renderBMCBlockHTML('潛在夥伴', 'Key Partners', 'handshake', b.partners, 'jade');
+      document.getElementById('bmc-activities').innerHTML = renderBMCBlockHTML('關鍵活動', 'Key Activities', 'activity', b.activities, 'forest');
+      document.getElementById('bmc-resources').innerHTML = renderBMCBlockHTML('關鍵資源', 'Key Resources', 'box', b.resources, 'jade');
+      document.getElementById('bmc-valueProp').innerHTML = renderBMCBlockHTML('價值主張', 'Value Propositions', 'gem', b.valueProp, 'jade', true);
+      document.getElementById('bmc-relationships').innerHTML = renderBMCBlockHTML('客戶關係', 'Relationships', 'users', b.relationships, 'amber');
+      document.getElementById('bmc-channels').innerHTML = renderBMCBlockHTML('接觸通路', 'Channels', 'megaphone', b.channels, 'forest');
+      document.getElementById('bmc-segments').innerHTML = renderBMCBlockHTML('目標客群', 'Customer Segments', 'target', b.segments, 'amber');
+      document.getElementById('bmc-costs').innerHTML = renderBMCBlockHTML('成本結構', 'Cost Structure', 'wallet', b.costs, 'rose');
+      document.getElementById('bmc-revenues').innerHTML = renderBMCBlockHTML('收入來源', 'Revenue Streams', 'coins', b.revenues, 'jade');
+    }
+
+    // =========================================================
+    // 4. INTERACTIVE UI CONTROLS (MERMAID SOURCE & BMC LINKAGE)
+    // =========================================================
+    window.toggleMermaidSource = function(key) {
+      const box = document.getElementById(`mermaid-${key}-source-box`);
+      if (box) box.classList.toggle('hidden');
+    };
+
+    window.copyText = function(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const temp = document.createElement('textarea');
+      temp.value = el.textContent || '';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製 Mermaid 語法至剪貼簿', 'success');
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製', 'error');
+      }
+      document.body.removeChild(temp);
+    };
+
+    let activeBMCSelection = null;
+
+    window.highlightBMCFlow = function(group) {
+      activeBMCSelection = null;
+      const allKeys = ['partners', 'activities', 'resources', 'valueProp', 'relationships', 'channels', 'segments', 'costs', 'revenues'];
+      const groups = {
+        all: allKeys,
+        creation: ['partners', 'activities', 'resources', 'valueProp'],
+        delivery: ['valueProp', 'relationships', 'channels', 'segments'],
+        finance: ['valueProp', 'costs', 'revenues']
+      };
+      const activeSet = new Set(groups[group] || allKeys);
+
+      allKeys.forEach((k) => {
+        const card = document.getElementById(`bmc-${k}`);
+        if (!card) return;
+        card.classList.remove('dimmed', 'highlighted');
+        if (group !== 'all') {
+          if (activeSet.has(k)) {
+            card.classList.add('highlighted');
+          } else {
+            card.classList.add('dimmed');
+          }
+        }
+      });
+
+      ['all', 'creation', 'delivery', 'finance'].forEach((btnKey) => {
+        const btn = document.getElementById(`bmc-filter-${btnKey}`);
+        if (!btn) return;
+        if (btnKey === group) {
+          btn.className = 'px-3.5 py-2 rounded-full text-xs font-bold bg-[#101E22] text-white transition cursor-pointer whitespace-nowrap';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-full text-xs font-bold bg-white hover:bg-[#ECEEE9] text-[#2A373A] border border-[#DCDFD9] transition cursor-pointer whitespace-nowrap';
+        }
+      });
+    };
+
+    window.selectBMCBlock = function(blockKey) {
+      if (activeBMCSelection === blockKey) {
+        window.highlightBMCFlow('all');
+        return;
+      }
+      activeBMCSelection = blockKey;
+
+      const linkageMap = {
+        partners: ['partners', 'activities', 'resources', 'costs'],
+        activities: ['partners', 'activities', 'resources', 'valueProp', 'costs'],
+        resources: ['partners', 'activities', 'resources', 'valueProp', 'revenues'],
+        valueProp: ['activities', 'resources', 'valueProp', 'relationships', 'channels', 'segments', 'revenues'],
+        relationships: ['valueProp', 'relationships', 'channels', 'segments'],
+        channels: ['valueProp', 'relationships', 'channels', 'segments'],
+        segments: ['valueProp', 'relationships', 'channels', 'segments', 'revenues'],
+        costs: ['partners', 'activities', 'resources', 'costs'],
+        revenues: ['resources', 'valueProp', 'segments', 'revenues']
+      };
+
+      const allKeys = ['partners', 'activities', 'resources', 'valueProp', 'relationships', 'channels', 'segments', 'costs', 'revenues'];
+      const linked = new Set(linkageMap[blockKey] || [blockKey]);
+
+      allKeys.forEach((k) => {
+        const card = document.getElementById(`bmc-${k}`);
+        if (!card) return;
+        card.classList.remove('dimmed', 'highlighted');
+        if (linked.has(k)) {
+          card.classList.add('highlighted');
+        } else {
+          card.classList.add('dimmed');
+        }
+      });
+    };
+
+    // =========================================================
+    // 5. GEMINI-HELIUM AI ENGINE & 3 INTELLIGENT MECHANISMS
+    // =========================================================
+    const GEMINI_MODEL = 'gemini-helium';
+    const FALLBACK_GEMINI_MODEL = 'gemini-3-flash-preview';
+    const apiKey = ''; // Runtime environment key or baked key when exported
+
+    function getEffectiveApiKey() {
+      return (customApiKey && customApiKey.trim()) ? customApiKey.trim() : apiKey;
+    }
+
+    function updateApiKeyStatusUI() {
+      const pill = document.getElementById('apikey-status-pill');
+      const modalStatus = document.getElementById('apikey-modal-status');
+      const input = document.getElementById('custom-apikey-input');
+      const hasCustom = Boolean(customApiKey && customApiKey.trim());
+
+      if (hasCustom) {
+        const masked = customApiKey.trim().slice(0, 6) + '...' + customApiKey.trim().slice(-4);
+        if (pill) {
+          pill.textContent = '自訂金鑰';
+          pill.className = 'px-1.5 py-0.5 rounded-full bg-[#D9F382] text-[#0F1D21] text-[10px] font-extrabold';
+        }
+        if (modalStatus) {
+          modalStatus.textContent = `🟢 已啟用自訂 API Key（${masked}）`;
+        }
+        if (input && !input.value) {
+          input.value = customApiKey.trim();
+        }
+      } else {
+        if (pill) {
+          pill.textContent = '內建/金鑰';
+          pill.className = 'px-1.5 py-0.5 rounded-full bg-[#E7EFEA] text-[#116859] text-[10px] font-extrabold';
+        }
+        if (modalStatus) {
+          modalStatus.textContent = '🟢 平台內建環境模式（外部部署時請貼上自訂 API Key）';
+        }
+      }
+    }
+
+    async function callGeminiAPI(payload, modelName = GEMINI_MODEL) {
+      const activeKey = getEffectiveApiKey();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(activeKey)}`;
+      const delays = [1000, 2000, 4000];
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if ((response.status === 401 || response.status === 403) && !activeKey) {
+            showToast('外部環境尚未設定金鑰，請於彈出視窗貼上您的 Gemini API Key', 'error');
+            window.openApiKeyModal();
+            throw new Error('MISSING_API_KEY');
+          }
+
+          if ((response.status === 404 || response.status === 400) && modelName === GEMINI_MODEL) {
+            return await callGeminiAPI(payload, FALLBACK_GEMINI_MODEL);
+          }
+
+          if (!response.ok) {
+            if (attempt < delays.length && (response.status === 429 || response.status >= 500)) {
+              await new Promise((r) => setTimeout(r, delays[attempt]));
+              continue;
+            }
+            if (response.status === 400 || response.status === 403) {
+              showToast('API 金鑰驗證未通過，請點擊頂部 gemini-helium 檢查金鑰設定', 'error');
+            }
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          return await response.json();
+        } catch (err) {
+          if (err.message === 'MISSING_API_KEY') throw err;
+          if (attempt < delays.length) {
+            await new Promise((r) => setTimeout(r, delays[attempt]));
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    // =========================================================
+    // 5B. API KEY MODAL & STANDALONE HTML DOWNLOAD FUNCTIONS
+    // =========================================================
+    window.openApiKeyModal = function() {
+      updateApiKeyStatusUI();
+      const input = document.getElementById('custom-apikey-input');
+      if (input) input.value = customApiKey || '';
+      document.getElementById('apikey-modal')?.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    window.closeApiKeyModal = function() {
+      document.getElementById('apikey-modal')?.classList.add('hidden');
+    };
+
+    window.toggleApiKeyVisibility = function() {
+      const input = document.getElementById('custom-apikey-input');
+      const icon = document.getElementById('apikey-eye-icon');
+      if (!input) return;
+      const isPwd = input.type === 'password';
+      input.type = isPwd ? 'text' : 'password';
+      if (icon) {
+        icon.setAttribute('data-lucide', isPwd ? 'eye-off' : 'eye');
+        if (window.lucide) window.lucide.createIcons();
+      }
+    };
+
+    window.saveCustomApiKey = async function() {
+      const input = document.getElementById('custom-apikey-input');
+      const val = (input?.value || '').trim();
+      customApiKey = val;
+      updateApiKeyStatusUI();
+
+      try {
+        if (isCloudConnected && db && currentUser) {
+          const privateKeyDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'api_config');
+          await setDoc(privateKeyDocRef, {
+            geminiApiKey: customApiKey,
+            updatedAt: new Date().toLocaleString('zh-TW', { hour12: false })
+          });
+        }
+      } catch (e) {
+        console.warn('Save private API key fallback to runtime memory:', e);
+      }
+
+      if (customApiKey) {
+        showToast('已套用您的自訂 Gemini API Key！', 'success');
+      } else {
+        showToast('已切回平台內建環境金鑰模式', 'info');
+      }
+    };
+
+    window.clearCustomApiKey = async function() {
+      customApiKey = '';
+      const input = document.getElementById('custom-apikey-input');
+      if (input) input.value = '';
+      const feedback = document.getElementById('apikey-test-feedback');
+      if (feedback) {
+        feedback.textContent = '已清除自訂金鑰，目前使用平台內建環境模式。';
+        feedback.className = 'text-[#116859] font-semibold';
+      }
+      updateApiKeyStatusUI();
+
+      try {
+        if (isCloudConnected && db && currentUser) {
+          const privateKeyDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'api_config');
+          await setDoc(privateKeyDocRef, { geminiApiKey: '' });
+        }
+      } catch (e) {
+        console.warn('Clear private API key skipped:', e);
+      }
+      showToast('已清除自訂金鑰並切回內建模式', 'info');
+    };
+
+    window.testCustomApiKey = async function() {
+      const input = document.getElementById('custom-apikey-input');
+      const btn = document.getElementById('btn-test-apikey');
+      const feedback = document.getElementById('apikey-test-feedback');
+      const candidateKey = (input?.value || '').trim();
+
+      if (candidateKey) {
+        customApiKey = candidateKey;
+        updateApiKeyStatusUI();
+      }
+
+      btn.disabled = true;
+      btn.textContent = '驗證中...';
+      if (feedback) {
+        feedback.textContent = '正在向 Gemini 伺服器發送連線測試...';
+        feedback.className = 'text-[#526063]';
+      }
+
+      try {
+        const testPayload = {
+          contents: [{ parts: [{ text: '請回覆 OK 兩個英文字母即可' }] }]
+        };
+        await callGeminiAPI(testPayload, GEMINI_MODEL);
+        if (feedback) {
+          feedback.textContent = '✓ 金鑰連線驗證成功！所有 AI 方法論沙盒與繪圖功能皆可正常運作。';
+          feedback.className = 'text-[#116859] font-bold';
+        }
+        showToast('API Key 連線測試成功！', 'success');
+      } catch (err) {
+        if (feedback) {
+          feedback.textContent = '✗ 連線驗證失敗，請確認金鑰是否為 AIza 開頭且無多餘空白。';
+          feedback.className = 'text-rose-700 font-bold';
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '測試連線';
+      }
+    };
+
+    window.downloadStandaloneHTML = function() {
+      try {
+        const bakeKey = document.getElementById('chk-bake-apikey')?.checked;
+        const inputVal = (document.getElementById('custom-apikey-input')?.value || '').trim();
+        const keyToBake = bakeKey ? (inputVal || customApiKey || '') : '';
+
+        // Clone clean HTML source and bake the latest blueprint data into DEFAULT_BLUEPRINT
+        let rawHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+        // Replace DEFAULT_BLUEPRINT definition with latest currentBlueprint state
+        const blueprintLiteral = JSON.stringify(currentBlueprint, null, 2);
+        rawHTML = rawHTML.replace(
+          /const DEFAULT_BLUEPRINT = \{[\s\S]*?\n    \};/,
+          `const DEFAULT_BLUEPRINT = ${blueprintLiteral};`
+        );
+
+        if (keyToBake) {
+          const safeKey = keyToBake.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          rawHTML = rawHTML.replace(
+            "const apiKey = ''; // Runtime environment key or baked key when exported",
+            `const apiKey = '${safeKey}'; // Baked custom API key`
+          );
+        }
+
+        const blob = new Blob([rawHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `TONY_Studio_AI事業發展藍圖_獨立部署版_${dateTag}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+        showToast('已成功打包並下載最新獨立版 HTML 網頁檔！', 'success');
+      } catch (err) {
+        console.error('Standalone export error:', err);
+        showToast('打包下載發生錯誤，請改用右上角匯出或 JSON 備份', 'error');
+      }
+    };
+
+    window.fillDiagnosticSample = function(sampleText) {
+      const input = document.getElementById('diag-input');
+      if (input) {
+        input.value = sampleText;
+        input.focus();
+      }
+    };
+
+    // Mechanism 1: TONY Studio Human-AI Methodology Sandbox
+    window.runMethodologyDiagnosis = async function() {
+      const inputEl = document.getElementById('diag-input');
+      const outputEl = document.getElementById('diag-output');
+      const btn = document.getElementById('btn-run-diag');
+      const scenario = (inputEl?.value || '').trim();
+
+      if (!scenario) {
+        showToast('請先輸入或點選一個業務痛點情境', 'info');
+        inputEl?.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>${GEMINI_MODEL} 深度診斷中...</span>`;
+      if (window.lucide) window.lucide.createIcons();
+
+      outputEl.innerHTML = `
+        <div class="py-6 text-center text-[#9AB0B4] text-xs space-y-2">
+          <div class="inline-block w-5 h-5 border-2 border-[#D9F382] border-t-transparent rounded-full animate-spin"></div>
+          <p>正在以 <strong class="text-[#D9F382]">${GEMINI_MODEL}</strong> 執行 TONY Studio 三步驟方法論剖析...</p>
+        </div>
+      `;
+
+      const systemPrompt = `你是 TONY Studio 創辦人楊文澤（TONY 老師），定位為「AI 人機協作與創新架構師」。
+你的核心哲學是：「Human Insight, AI Amplified. 發現問題與定義問題，往往比解決問題更重要。把人的洞察轉化為 AI 工作系統。」
+請針對使用者的情境，嚴格依照 TONY Studio 三部曲輸出繁體中文 JSON 診斷結果：
+1. discoverProblem: 發現與定義真問題（從顧客體驗與經營目標落差，指出背後真正值得解決的核心問題）
+2. redefinePossibility: 重新定義可能（當 AI 改變成本與能力限制，過去不敢做或放棄的哪個構想現在可以重啟）
+3. humanRole: 重新設計分工—人的關鍵決策（哪些觀點、品味與關鍵判斷必須由人負責）
+4. aiSystemRole: 重新設計分工—AI 工作系統賦能（如何把人的洞察封裝成可重複執行的 AI Skill 或工作系統）
+5. recommendedService: 對應 TONY Studio 可切入的顧問、內訓或 AI Skill 授權建議（一句話精準收斂）`;
+
+      const payload = {
+        contents: [{ parts: [{ text: `客戶面臨情境：${scenario}` }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              discoverProblem: { type: 'STRING' },
+              redefinePossibility: { type: 'STRING' },
+              humanRole: { type: 'STRING' },
+              aiSystemRole: { type: 'STRING' },
+              recommendedService: { type: 'STRING' }
+            },
+            propertyOrdering: ['discoverProblem', 'redefinePossibility', 'humanRole', 'aiSystemRole', 'recommendedService']
+          }
+        }
+      };
+
+      try {
+        const result = await callGeminiAPI(payload, GEMINI_MODEL);
+        const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(rawJson);
+
+        outputEl.innerHTML = `
+          <div class="space-y-3 text-left">
+            <div class="flex items-center justify-between text-[10px] text-[#8FA5A9] pb-1 border-b border-[#1E3238]">
+              <span>TONY 方法論診斷報告</span>
+              <span class="font-mono text-[#D9F382]">⚡ ${GEMINI_MODEL}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#132429] border-l-2 border-[#D9F382]">
+              <div class="text-[11px] font-extrabold text-[#D9F382]">01 · 發現與定義真問題</div>
+              <p class="text-xs text-slate-100 mt-1 leading-relaxed">${escapeHTML(parsed.discoverProblem)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#132429] border-l-2 border-[#26C485]">
+              <div class="text-[11px] font-extrabold text-[#26C485]">02 · 重新定義可能</div>
+              <p class="text-xs text-slate-100 mt-1 leading-relaxed">${escapeHTML(parsed.redefinePossibility)}</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-xl bg-[#182D2A] border border-[#285048]">
+                <div class="text-[11px] font-extrabold text-[#D9F382]">03A · 人的關鍵洞察與決策</div>
+                <p class="text-xs text-white mt-1 leading-relaxed">${escapeHTML(parsed.humanRole)}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[#14262C] border border-[#26434D]">
+                <div class="text-[11px] font-extrabold text-[#6EE7B7]">03B · AI 工作系統賦能</div>
+                <p class="text-xs text-white mt-1 leading-relaxed">${escapeHTML(parsed.aiSystemRole)}</p>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-[#1E3238] text-[11px] text-[#D9F382] flex items-start gap-1.5">
+              <span class="font-extrabold shrink-0">建議切入方案：</span>
+              <span class="text-slate-200">${escapeHTML(parsed.recommendedService)}</span>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        outputEl.innerHTML = `<div class="text-rose-300 text-xs text-center py-4">AI 診斷連線逾時，請稍後再試。</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>啟動 TONY Studio 方法論診斷</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    };
+
+    // Mechanism 2: AI Strategy Co-Architect with Google Search Grounding & 1-Click BMC Writeback
+    window.runAIStrategyAdvisor = async function(presetQuery) {
+      const inputEl = document.getElementById('ai-advisor-input');
+      const outputBox = document.getElementById('ai-advisor-output');
+      const btn = document.getElementById('btn-ai-advisor');
+      const useSearch = document.getElementById('chk-google-search')?.checked;
+
+      if (presetQuery && inputEl) {
+        inputEl.value = presetQuery;
+      }
+      const userQuestion = (inputEl?.value || '').trim();
+      if (!userQuestion) {
+        showToast('請輸入或點選上方策略議題', 'info');
+        inputEl?.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>${GEMINI_MODEL} 推演中...</span>`;
+      outputBox.classList.remove('hidden');
+      outputBox.innerHTML = `
+        <div class="py-6 text-center text-xs sm:text-sm text-[#9AB0B4] space-y-2">
+          <div class="inline-block w-5 h-5 border-2 border-[#D9F382] border-t-transparent rounded-full animate-spin"></div>
+          <p>正在以 <strong class="text-[#D9F382]">${GEMINI_MODEL}</strong> 讀取雲端最新商業模式畫布${useSearch ? '並檢索最新產業趨勢' : ''}...</p>
+        </div>
+      `;
+      if (window.lucide) window.lucide.createIcons();
+
+      const blockNames = {
+        partners: '潛在夥伴',
+        activities: '關鍵活動',
+        resources: '關鍵資源',
+        relationships: '客戶關係',
+        channels: '接觸通路',
+        segments: '目標客群',
+        costs: '成本結構',
+        revenues: '收入來源'
+      };
+
+      const systemPrompt = `你是 TONY Studio（楊文澤 TONY 老師）的專屬「AI 事業策略共同架構師」。
+請根據目前雲端儲存的 TONY Studio 事業藍圖 JSON 資料回答問題，給出具體、高落地性、符合「把人的洞察轉化為 AI 工作系統」定位的繁體中文策略建議（約 250~400 字，條列清晰，重點詞可用 **粗體** 標示）。
+最後，請務必在回應結尾附上 2 到 3 條可直接寫入商業模式畫布的具體行動條目，嚴格使用以下標記格式（每行一條，blockKey 僅限 partners, activities, resources, relationships, channels, segments, costs, revenues）：
+[ACTION:blockKey|建議新增的精簡條目文字]`;
+
+      const contextSummary = JSON.stringify({
+        coreValue: currentBlueprint.coreValue,
+        pillars: currentBlueprint.pillars,
+        partners: currentBlueprint.partners,
+        bmc: currentBlueprint.bmc
+      });
+
+      const payload = {
+        contents: [{
+          parts: [{
+            text: `【目前雲端事業藍圖資料】：${contextSummary}\n\n【策略推演提問】：${userQuestion}`
+          }]
+        }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      if (useSearch) {
+        payload.tools = [{ google_search: {} }];
+      }
+
+      try {
+        const result = await callGeminiAPI(payload, GEMINI_MODEL);
+        const candidate = result?.candidates?.[0];
+        const rawText = candidate?.content?.parts?.[0]?.text || '未能取得推演結果。';
+
+        const actionRegex = /\[ACTION:([a-zA-Z]+)\|([^\]]+)\]/g;
+        const actionMatches = [...rawText.matchAll(actionRegex)];
+        const text = rawText.replace(actionRegex, '').trim();
+
+        let sources = [];
+        const groundingMetadata = candidate?.groundingMetadata;
+        if (groundingMetadata?.groundingAttributions) {
+          sources = groundingMetadata.groundingAttributions
+            .map((a) => ({ uri: a.web?.uri, title: a.web?.title }))
+            .filter((s) => s.uri && s.title);
+        }
+
+        const formattedHTML = escapeHTML(text)
+          .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-[#D9F382] font-bold">$1</strong>')
+          .split('\n')
+          .map((line) => line.trim() ? `<p class="leading-relaxed">${line}</p>` : '<div class="h-2"></div>')
+          .join('');
+
+        let actionsHTML = '';
+        if (actionMatches.length > 0) {
+          actionsHTML = `
+            <div class="pt-4 border-t border-[#20353B] space-y-2.5">
+              <div class="text-xs font-extrabold text-[#D9F382]">一鍵採納並寫入商業模式畫布：</div>
+              <div class="flex flex-wrap gap-2">
+                ${actionMatches.map((m) => {
+                  const bKey = m[1];
+                  const bVal = m[2].trim();
+                  if (!blockNames[bKey]) return '';
+                  const safeVal = bVal.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                  return `<button type="button" onclick="quickAddBMCItem('${escapeHTML(bKey)}', '${safeVal}')" class="px-3.5 py-2 rounded-xl bg-[#D9F382] hover:bg-[#E5F99E] text-[#0F1D21] text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer">
+                    <span>+ 加入【${blockNames[bKey]}】：${escapeHTML(bVal)}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        let sourcesHTML = '';
+        if (sources.length > 0) {
+          const uniqueSources = Array.from(new Map(sources.map(s => [s.uri, s])).values()).slice(0, 4);
+          sourcesHTML = `
+            <div class="pt-3 border-t border-[#20353B]">
+              <div class="text-[11px] text-[#8FA5A9] mb-1.5">Google 即時檢索參考來源：</div>
+              <div class="flex flex-wrap gap-2">
+                ${uniqueSources.map((s) => `
+                  <a href="${escapeHTML(s.uri)}" target="_blank" rel="noopener noreferrer" class="text-[11px] px-2.5 py-1 rounded-lg bg-[#16292E] hover:bg-[#1F383F] text-[#D9F382] border border-[#264149] truncate max-w-xs">
+                    ${escapeHTML(s.title)}
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        outputBox.innerHTML = `
+          <div class="flex items-center justify-between border-b border-[#20353B] pb-3">
+            <span class="text-xs font-extrabold text-[#D9F382] uppercase tracking-wider">TONY 老師 AI 策略助理推演報告</span>
+            <span class="text-[11px] font-mono text-[#D9F382]">⚡ ${GEMINI_MODEL} · 雲端即時藍圖</span>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-100 space-y-1.5">${formattedHTML}</div>
+          ${actionsHTML}
+          ${sourcesHTML}
+        `;
+      } catch (err) {
+        outputBox.innerHTML = `<div class="text-xs text-rose-300 py-3">策略推演連線異常，請稍後重試。</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i><span>進行智慧策略推演</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    };
+
+    window.quickAddBMCItem = async function(blockKey, newValue) {
+      if (!currentBlueprint.bmc || !Array.isArray(currentBlueprint.bmc[blockKey])) return;
+      if (currentBlueprint.bmc[blockKey].includes(newValue)) {
+        showToast('此條目已存在於商業模式畫布中', 'info');
+        return;
+      }
+
+      currentBlueprint.bmc[blockKey].push(newValue);
+      const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+      currentBlueprint.updatedAt = nowStr;
+      renderAll();
+
+      try {
+        if (isCloudConnected && db && currentUser) {
+          const blueprintDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'blueprint_state', 'active_v1');
+          const historyColRef = collection(db, 'artifacts', appId, 'public', 'data', 'blueprint_history');
+          await setDoc(blueprintDocRef, currentBlueprint);
+          await addDoc(historyColRef, {
+            note: `AI 策略採納寫入：${newValue}`,
+            updatedAt: nowStr,
+            timestampMs: Date.now(),
+            snapshotJson: JSON.stringify(currentBlueprint)
+          });
+        }
+        showToast(`已寫入畫布並同步雲端：${newValue}`, 'success');
+      } catch (err) {
+        showToast('已更新畫面（雲端同步略過）', 'info');
+      }
+
+      const targetCard = document.getElementById(`bmc-${blockKey}`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        window.selectBMCBlock(blockKey);
+      }
+    };
+
+    // Mechanism 3: AI Natural-Language Mermaid Diagram Co-Pilot
+    window.generateMermaidWithAI = async function() {
+      const targetKey = document.getElementById('ai-diagram-target')?.value || 'eco';
+      const promptInput = document.getElementById('ai-diagram-prompt');
+      const textarea = document.getElementById(`edit-mermaid-${targetKey}`);
+      const btn = document.getElementById('btn-ai-mermaid');
+
+      const instruction = (promptInput?.value || '').trim();
+      if (!instruction || !textarea) {
+        showToast('請輸入想修改或新增的圖表內容描述', 'info');
+        promptInput?.focus();
+        return;
+      }
+
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'AI 生成中...';
+
+      const fencePattern = new RegExp('`' + '``(?:mermaid)?', 'gi');
+      const systemPrompt = `你是專業的 Mermaid.js 圖表架構師。
+請根據使用者需求修改提供的 Mermaid v10 語法。
+嚴格規則：
+1. 只輸出純 Mermaid 程式碼本身，絕對不要包含 markdown 程式碼區塊符號或任何解釋文字。
+2. 所有包含中文、括號、斜線或換行 <br/> 的節點文字，務必使用雙引號包覆，例如 A["節點標題<br/>副標題"]，確保 100% 無語法錯誤。
+3. 保留翡翠綠(#116859)、深墨綠黑(#0F1D21)與萊姆黃(#D9F382)高質感配色 style 設定。`;
+
+      const payload = {
+        contents: [{
+          parts: [{
+            text: `【目前 Mermaid 語法】：\n${textarea.value}\n\n【修改需求】：${instruction}`
+          }]
+        }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      try {
+        const result = await callGeminiAPI(payload, GEMINI_MODEL);
+        let generated = (result?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+        generated = generated.replace(fencePattern, '').replace(/`/g, '').trim();
+
+        if (generated) {
+          textarea.value = generated;
+          showToast(`已透過 ${GEMINI_MODEL} 更新圖表語法！點擊下方「儲存並同步至雲端」即可套用`, 'success');
+        }
+      } catch (err) {
+        showToast('AI 語法生成失敗，請稍後再試', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    };
+
+    // =========================================================
+    // 6. BACKEND CMS MODAL CONTROLS & CRUD PERSISTENCE
+    // =========================================================
+    window.openCMSModal = function(defaultTab = 'ecosystem') {
+      populateCMSForm();
+      renderHistoryList();
+      window.switchCMSTab(defaultTab);
+      document.getElementById('cms-modal')?.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    window.closeCMSModal = function() {
+      document.getElementById('cms-modal')?.classList.add('hidden');
+    };
+
+    window.switchCMSTab = function(tabName) {
+      const tabs = ['ecosystem', 'philosophy', 'bmc', 'diagrams', 'history'];
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`cms-panel-${t}`);
+        const btn = document.getElementById(`cms-tab-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tabName);
+        if (btn) {
+          if (t === tabName) {
+            btn.className = 'cms-tab-btn px-4 py-2.5 border-b-2 border-[#116859] text-[#116859] font-extrabold whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
+          } else {
+            btn.className = 'cms-tab-btn px-4 py-2.5 border-b-2 border-transparent text-[#526063] hover:text-[#111E20] font-semibold whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
+          }
+        }
+      });
+    };
+
+    function populateCMSForm() {
+      document.getElementById('edit-title').value = currentBlueprint.title || '';
+      document.getElementById('edit-architect').value = currentBlueprint.architect || '';
+      document.getElementById('edit-core-value').value = currentBlueprint.coreValue || '';
+      document.getElementById('edit-pillars').value = (currentBlueprint.pillars || []).join('\n');
+      document.getElementById('edit-core-assets').value = (currentBlueprint.coreAssets || []).join('\n');
+
+      const pContainer = document.getElementById('edit-partners-container');
+      pContainer.innerHTML = '';
+      (currentBlueprint.partners || []).forEach((pt) => appendPartnerInputRow(pt));
+
+      const philo = currentBlueprint.philosophy || DEFAULT_BLUEPRINT.philosophy;
+      document.getElementById('edit-philo-question').value = philo.mainQuestion || '';
+      document.getElementById('edit-philo-quote').value = philo.coreQuote || '';
+
+      document.getElementById('edit-inquiries-container').innerHTML = (philo.inquiries || []).map((inq, idx) => `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 p-3 rounded-xl bg-white border border-[#D5DAD3]">
+          <input type="text" data-inq-domain="${idx}" value="${escapeHTML(inq.domain)}" class="sm:col-span-3 rounded-lg bg-[#F6F6F2] border border-[#D5DAD3] px-3 py-2 text-xs text-[#116859] font-extrabold" placeholder="維度名稱" />
+          <input type="text" data-inq-icon="${idx}" value="${escapeHTML(inq.icon || 'sparkles')}" class="hidden" />
+          <input type="text" data-inq-question="${idx}" value="${escapeHTML(inq.question)}" class="sm:col-span-9 rounded-lg bg-[#F6F6F2] border border-[#D5DAD3] px-3 py-2 text-xs text-[#111E20]" placeholder="反思提問" />
+        </div>
+      `).join('');
+
+      document.getElementById('edit-steps-container').innerHTML = (philo.steps || []).map((st, idx) => `
+        <div class="p-3 rounded-xl bg-white border border-[#D5DAD3] space-y-2">
+          <input type="text" data-step-title="${idx}" value="${escapeHTML(st.title)}" class="w-full rounded-lg bg-[#F6F6F2] border border-[#D5DAD3] px-3 py-1.5 text-xs font-extrabold text-[#116859]" placeholder="步驟標題" />
+          <textarea data-step-desc="${idx}" rows="2" class="w-full rounded-lg bg-[#F6F6F2] border border-[#D5DAD3] p-2 text-xs text-[#111E20]" placeholder="步驟說明">${escapeHTML(st.desc)}</textarea>
+        </div>
+      `).join('');
+
+      const b = currentBlueprint.bmc || DEFAULT_BLUEPRINT.bmc;
+      document.getElementById('edit-bmc-valueProp').value = b.valueProp || '';
+      document.getElementById('edit-bmc-partners').value = (b.partners || []).join('\n');
+      document.getElementById('edit-bmc-segments').value = (b.segments || []).join('\n');
+      document.getElementById('edit-bmc-activities').value = (b.activities || []).join('\n');
+      document.getElementById('edit-bmc-resources').value = (b.resources || []).join('\n');
+      document.getElementById('edit-bmc-relationships').value = (b.relationships || []).join('\n');
+      document.getElementById('edit-bmc-channels').value = (b.channels || []).join('\n');
+      document.getElementById('edit-bmc-costs').value = (b.costs || []).join('\n');
+      document.getElementById('edit-bmc-revenues').value = (b.revenues || []).join('\n');
+
+      document.getElementById('edit-mermaid-eco').value = adaptMermaidPalette(currentBlueprint.diagrams.eco || '');
+      document.getElementById('edit-mermaid-philo').value = adaptMermaidPalette(currentBlueprint.diagrams.philo || '');
+      document.getElementById('edit-mermaid-flywheel').value = adaptMermaidPalette(currentBlueprint.diagrams.flywheel || '');
+    }
+
+    function appendPartnerInputRow(pt = { name: '', role: '', outputs: '' }) {
+      const container = document.getElementById('edit-partners-container');
+      const row = document.createElement('div');
+      row.className = 'partner-edit-row grid grid-cols-1 sm:grid-cols-12 gap-2 p-3 rounded-xl bg-white border border-[#D5DAD3] items-center';
+      row.innerHTML = `
+        <input type="text" placeholder="夥伴名稱" value="${escapeHTML(pt.name)}" class="pt-name sm:col-span-3 rounded-lg bg-[#F6F6F2] border border-[#D5DAD3] px-2.5 py-2 text-xs text-[#116859] font-extrabold" />
+        <input type="text" placeholder="合作定位" value="${escapeHTML(pt.role)}" class="pt-role sm:col-span-4 rounded-lg bg-[#F6F6F2] border border-[#D5DAD3] px-2.5 py-2 text-xs text-[#111E20]" />
+        <input type="text" placeholder="產出貢獻（如：產業需求、實務案例）" value="${escapeHTML(pt.outputs)}" class="pt-outputs sm:col-span-4 rounded-lg bg-[#F6F6F2] border border-[#D5DAD3] px-2.5 py-2 text-xs text-[#3C4A4D]" />
+        <button type="button" onclick="this.parentElement.remove()" class="sm:col-span-1 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs cursor-pointer">刪除</button>
+      `;
+      container.appendChild(row);
+    }
+
+    window.addPartnerRow = function() {
+      appendPartnerInputRow({ name: '', role: '', outputs: '' });
+    };
+
+    function splitLines(val = '') {
+      return String(val)
+        .split('\n')
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    window.saveCMSChanges = async function() {
+      const btn = document.getElementById('btn-save-cms');
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>雲端同步中...</span>`;
+      if (window.lucide) window.lucide.createIcons();
+
+      const partnerRows = Array.from(document.querySelectorAll('.partner-edit-row'));
+      const updatedPartners = partnerRows.map((row) => ({
+        name: row.querySelector('.pt-name')?.value.trim() || '',
+        role: row.querySelector('.pt-role')?.value.trim() || '',
+        outputs: row.querySelector('.pt-outputs')?.value.trim() || ''
+      })).filter((p) => p.name);
+
+      const inqDomains = Array.from(document.querySelectorAll('[data-inq-domain]'));
+      const updatedInquiries = inqDomains.map((el, idx) => ({
+        domain: el.value.trim(),
+        icon: document.querySelector(`[data-inq-icon="${idx}"]`)?.value.trim() || 'sparkles',
+        question: document.querySelector(`[data-inq-question="${idx}"]`)?.value.trim() || ''
+      }));
+
+      const stepTitles = Array.from(document.querySelectorAll('[data-step-title]'));
+      const updatedSteps = stepTitles.map((el, idx) => ({
+        title: el.value.trim(),
+        desc: document.querySelector(`[data-step-desc="${idx}"]`)?.value.trim() || ''
+      }));
+
+      const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+      const versionNote = document.getElementById('edit-version-note')?.value.trim() || `後台手動更新 (${nowStr})`;
+
+      const nextBlueprint = {
+        title: document.getElementById('edit-title').value.trim() || DEFAULT_BLUEPRINT.title,
+        architect: document.getElementById('edit-architect').value.trim() || DEFAULT_BLUEPRINT.architect,
+        coreValue: document.getElementById('edit-core-value').value.trim() || DEFAULT_BLUEPRINT.coreValue,
+        pillars: splitLines(document.getElementById('edit-pillars').value),
+        coreAssets: splitLines(document.getElementById('edit-core-assets').value),
+        partners: updatedPartners,
+        philosophy: {
+          mainQuestion: document.getElementById('edit-philo-question').value.trim(),
+          coreQuote: document.getElementById('edit-philo-quote').value.trim(),
+          inquiries: updatedInquiries,
+          steps: updatedSteps
+        },
+        bmc: {
+          valueProp: document.getElementById('edit-bmc-valueProp').value.trim(),
+          partners: splitLines(document.getElementById('edit-bmc-partners').value),
+          segments: splitLines(document.getElementById('edit-bmc-segments').value),
+          activities: splitLines(document.getElementById('edit-bmc-activities').value),
+          resources: splitLines(document.getElementById('edit-bmc-resources').value),
+          relationships: splitLines(document.getElementById('edit-bmc-relationships').value),
+          channels: splitLines(document.getElementById('edit-bmc-channels').value),
+          costs: splitLines(document.getElementById('edit-bmc-costs').value),
+          revenues: splitLines(document.getElementById('edit-bmc-revenues').value)
+        },
+        diagrams: {
+          eco: document.getElementById('edit-mermaid-eco').value.trim(),
+          philo: document.getElementById('edit-mermaid-philo').value.trim(),
+          flywheel: document.getElementById('edit-mermaid-flywheel').value.trim()
+        },
+        updatedAt: nowStr
+      };
+
+      currentBlueprint = nextBlueprint;
+      renderAll();
+
+      try {
+        if (isCloudConnected && db && currentUser) {
+          const blueprintDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'blueprint_state', 'active_v1');
+          const historyColRef = collection(db, 'artifacts', appId, 'public', 'data', 'blueprint_history');
+          await setDoc(blueprintDocRef, nextBlueprint);
+          await addDoc(historyColRef, {
+            note: versionNote,
+            updatedAt: nowStr,
+            timestampMs: Date.now(),
+            snapshotJson: JSON.stringify(nextBlueprint)
+          });
+          showToast('藍圖已儲存並同步至雲端資料庫！', 'success');
+        } else {
+          showToast('已更新藍圖畫面（本機預覽模式）', 'success');
+        }
+        document.getElementById('edit-version-note').value = '';
+        window.closeCMSModal();
+      } catch (err) {
+        showToast('畫面已更新，但雲端寫入發生錯誤', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="cloud-upload" class="w-4 h-4"></i><span>儲存並同步至雲端</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    };
+
+    function renderHistoryList() {
+      const container = document.getElementById('history-list-container');
+      if (!container) return;
+
+      if (!versionHistory.length) {
+        container.innerHTML = `<div class="text-xs text-[#7A878A] py-4 text-center">目前尚無歷史快照紀錄</div>`;
+        return;
+      }
+
+      container.innerHTML = versionHistory.slice(0, 12).map((item, idx) => `
+        <div class="p-3.5 rounded-xl bg-white border border-[#E2E5DF] flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-[#111E20]">${escapeHTML(item.note || '藍圖版本更新')}</div>
+            <div class="text-[11px] text-[#7A878A] mt-0.5">${escapeHTML(item.updatedAt || '')}</div>
+          </div>
+          <button type="button" onclick="restoreHistorySnapshot(${idx})" class="px-3 py-1.5 rounded-lg bg-[#116859] hover:bg-[#0E5649] text-white text-xs font-bold shrink-0 cursor-pointer">
+            載入此版本
+          </button>
+        </div>
+      `).join('');
+    }
+
+    window.restoreHistorySnapshot = async function(idx) {
+      const item = versionHistory[idx];
+      if (!item || !item.snapshotJson) return;
+
+      try {
+        const parsed = JSON.parse(item.snapshotJson);
+        const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+        parsed.updatedAt = `${nowStr} (回溯版本)`;
+        currentBlueprint = parsed;
+        populateCMSForm();
+        renderAll();
+
+        if (isCloudConnected && db && currentUser) {
+          const blueprintDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'blueprint_state', 'active_v1');
+          await setDoc(blueprintDocRef, currentBlueprint);
+        }
+        showToast('已成功回溯並套用選定的歷史版本', 'success');
+        window.closeCMSModal();
+      } catch (err) {
+        showToast('載入歷史快照失敗', 'error');
+      }
+    };
+
+    window.exportBlueprintJSON = function() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(currentBlueprint, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute('href', dataStr);
+      dlAnchor.setAttribute('download', `TONY_Studio_Blueprint_${Date.now()}.json`);
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast('已匯出藍圖 JSON 備份檔', 'success');
+    };
+
+    window.resetToDefaultConfirm = function() {
+      document.getElementById('reset-confirm-box')?.classList.remove('hidden');
+    };
+
+    window.executeResetToDefault = async function() {
+      document.getElementById('reset-confirm-box')?.classList.add('hidden');
+      const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+      currentBlueprint = JSON.parse(JSON.stringify(DEFAULT_BLUEPRINT));
+      currentBlueprint.updatedAt = `${nowStr} (還原預設)`;
+      populateCMSForm();
+      renderAll();
+
+      try {
+        if (isCloudConnected && db && currentUser) {
+          const blueprintDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'blueprint_state', 'active_v1');
+          const historyColRef = collection(db, 'artifacts', appId, 'public', 'data', 'blueprint_history');
+          await setDoc(blueprintDocRef, currentBlueprint);
+          await addDoc(historyColRef, {
+            note: '還原至初始簡報預設內容',
+            updatedAt: nowStr,
+            timestampMs: Date.now(),
+            snapshotJson: JSON.stringify(currentBlueprint)
+          });
+        }
+        showToast('已還原至 TONY 老師初始簡報藍圖內容', 'success');
+      } catch (err) {
+        showToast('已於本機還原初始內容', 'info');
+      }
+    };
+
+    // =========================================================
+    // 7. FLOATING TONY老師 AI小助理 (CHAT + TOP-LEFT RESIZE + S/M/L FONT)
+    // =========================================================
+    const INITIAL_ASSISTANT_GREETING = '您好！我是 **TONY老師 AI小助理** 👋\n您可以隨時問我關於 **TONY Studio 跨域事業藍圖**、**人機協作價值重塑三部曲**、**商業模式畫布**，或是企業內訓與顧問合作規劃。\n\n*(小提示：按住視窗**左上角萊姆黃控制點**可自由拖曳調整大小，右上角可切換 **小 / 中 / 大** 字級！)*';
+
+    let tonyChatHistory = [
+      { role: 'assistant', text: INITIAL_ASSISTANT_GREETING }
+    ];
+    let isTonyAssistantOpen = false;
+    let isTonyChatSending = false;
+
+    function formatAssistantMarkdown(raw = '') {
+      return escapeHTML(raw)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-extrabold text-[#116859] dark-msg:text-[#D9F382]">$1</strong>')
+        .replace(/\*\(([^)]+)\)\*/g, '<span class="text-[#526063] text-[0.9em]">($1)</span>')
+        .split('\n')
+        .map((line) => {
+          const trimmed = line.trim();
+          if (!trimmed) return '<div class="h-1.5"></div>';
+          if (trimmed.startsWith('- ') || trimmed.startsWith('• ') || trimmed.startsWith('▪')) {
+            const content = trimmed.replace(/^[-•▪]\s*/, '');
+            return `<div class="flex items-start gap-1.5 pl-1"><span class="text-[#116859] font-black">•</span><span>${content}</span></div>`;
+          }
+          return `<p>${line}</p>`;
+        })
+        .join('');
+    }
+
+    function renderTonyChatMessages() {
+      const box = document.getElementById('tony-chat-messages');
+      if (!box) return;
+
+      box.innerHTML = tonyChatHistory.map((msg) => {
+        if (msg.role === 'user') {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-[#0F1D21] text-white px-3.5 py-2.5 shadow-sm chat-scalable-text font-medium break-words">
+                ${escapeHTML(msg.text).replace(/\n/g, '<br/>')}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex items-start gap-2.5">
+            <img
+              src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+              alt="TONY"
+              onerror="this.onerror=null;this.src='https://placehold.co/48x48/0F1D21/D9F382?text=T';"
+              class="w-7 h-7 rounded-full object-cover border border-[#116859] shrink-0 mt-0.5"
+            />
+            <div class="max-w-[86%] rounded-2xl rounded-tl-sm bg-white border border-[#E2E5DF] text-[#111E20] px-3.5 py-2.5 shadow-sm chat-scalable-text space-y-1 break-words">
+              ${formatAssistantMarkdown(msg.text)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (isTonyChatSending) {
+        box.innerHTML += `
+          <div class="flex items-start gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-[#0F1D21] text-[#D9F382] flex items-center justify-center text-[10px] font-black shrink-0">TS</div>
+            <div class="rounded-2xl rounded-tl-sm bg-white border border-[#E2E5DF] px-3.5 py-2.5 shadow-sm flex items-center gap-2 text-xs text-[#526063] font-semibold">
+              <span class="w-3.5 h-3.5 border-2 border-[#116859] border-t-transparent rounded-full animate-spin"></span>
+              <span>TONY老師 AI小助理思考中...</span>
+            </div>
+          </div>
+        `;
+      }
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    window.toggleTonyAssistant = function(forceState) {
+      const dialog = document.getElementById('tony-assistant-dialog');
+      const subtext = document.getElementById('tony-fab-subtext');
+      if (!dialog) return;
+
+      isTonyAssistantOpen = typeof forceState === 'boolean' ? forceState : !isTonyAssistantOpen;
+      dialog.classList.toggle('hidden', !isTonyAssistantOpen);
+
+      if (subtext) {
+        subtext.textContent = isTonyAssistantOpen ? '點擊收合對話視窗' : '點擊開啟對話 · 可調大小與字級';
+      }
+
+      if (isTonyAssistantOpen) {
+        renderTonyChatMessages();
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(() => document.getElementById('tony-chat-input')?.focus(), 120);
+      }
+    };
+
+    window.setTonyChatFontSize = function(size) {
+      const dialog = document.getElementById('tony-assistant-dialog');
+      if (!dialog) return;
+
+      dialog.classList.remove('tony-chat-font-sm', 'tony-chat-font-md', 'tony-chat-font-lg');
+      dialog.classList.add(`tony-chat-font-${size}`);
+
+      ['sm', 'md', 'lg'].forEach((k) => {
+        const btn = document.getElementById(`chat-font-btn-${k}`);
+        if (!btn) return;
+        if (k === size) {
+          btn.className = 'px-2 py-1 rounded-lg text-[11px] font-extrabold bg-[#D9F382] text-[#0F1D21] transition cursor-pointer';
+        } else {
+          btn.className = 'px-2 py-1 rounded-lg text-[11px] font-bold text-[#9AB0B4] hover:text-white transition cursor-pointer';
+        }
+      });
+    };
+
+    window.clearTonyAssistantChat = function() {
+      tonyChatHistory = [
+        { role: 'assistant', text: INITIAL_ASSISTANT_GREETING }
+      ];
+      renderTonyChatMessages();
+      showToast('已重置 AI 小助理對話紀錄', 'info');
+    };
+
+    window.sendTonyAssistantMessage = async function(presetText) {
+      if (isTonyChatSending) return;
+      const inputEl = document.getElementById('tony-chat-input');
+      const sendBtn = document.getElementById('btn-tony-chat-send');
+      const userMsg = (typeof presetText === 'string' ? presetText : (inputEl?.value || '')).trim();
+
+      if (!userMsg) return;
+      if (!presetText && inputEl) inputEl.value = '';
+
+      tonyChatHistory.push({ role: 'user', text: userMsg });
+      isTonyChatSending = true;
+      if (sendBtn) sendBtn.disabled = true;
+      renderTonyChatMessages();
+
+      const systemPrompt = `你是「TONY老師 AI小助理」，代表 TONY Studio 創辦人楊文澤（TONY 老師，資深數位行銷科技顧問、生成式 AI 創作者、創業導師、龍華科大數位行銷講師、智策慧品牌行銷科技顧問，曾任宏碁集團建碁 AOPEN 整合營銷處處長/全球品牌行銷總監、脈動心聯創辦人暨執行長）。
+你的核心理念是：「Human Insight, AI Amplified. 把人的洞察轉化為 AI 工作系統。發現問題與定義問題，往往比解決問題更重要。」
+請以親切、專業、具啟發性且條理分明的繁體中文回答使用者問題（建議 120～280 字內，重點可用 **粗體** 或條列呈現）。
+以下是目前雲端最新的 TONY Studio 事業發展藍圖資料供你精準引用：
+${JSON.stringify({
+  title: currentBlueprint.title,
+  coreValue: currentBlueprint.coreValue,
+  pillars: currentBlueprint.pillars,
+  coreAssets: currentBlueprint.coreAssets,
+  partners: currentBlueprint.partners,
+  philosophy: currentBlueprint.philosophy,
+  bmc: currentBlueprint.bmc
+})}`;
+
+      // Convert recent multi-turn history for Gemini API contents
+      const recentTurns = tonyChatHistory
+        .slice(1) // Skip static UI welcome banner
+        .slice(-10)
+        .map((m) => ({
+          role: m.role === 'assistant' ? 'model' : 'user',
+          parts: [{ text: m.text }]
+        }));
+
+      const payload = {
+        contents: recentTurns,
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      try {
+        const result = await callGeminiAPI(payload, GEMINI_MODEL);
+        const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text || '抱歉，我剛才沒有順利接收到回應，請再試一次。';
+        tonyChatHistory.push({ role: 'assistant', text: reply.trim() });
+      } catch (err) {
+        tonyChatHistory.push({
+          role: 'assistant',
+          text: '目前 AI 連線暫時忙碌或尚未設定外部金鑰，您可以點擊頂部 **gemini-helium** 按鈕檢查金鑰設定後再試一次。'
+        });
+      } finally {
+        isTonyChatSending = false;
+        if (sendBtn) sendBtn.disabled = false;
+        renderTonyChatMessages();
+      }
+    };
+
+    // Top-Left Corner Drag-to-Resize Implementation (Pointer Events for Mouse & Touch)
+    function initTonyChatResizer() {
+      const dialog = document.getElementById('tony-assistant-dialog');
+      const handle = document.getElementById('tony-chat-resizer');
+      if (!dialog || !handle) return;
+
+      let isResizing = false;
+      let startX = 0;
+      let startY = 0;
+      let startWidth = 400;
+      let startHeight = 540;
+
+      handle.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        isResizing = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        const rect = dialog.getBoundingClientRect();
+        startWidth = rect.width;
+        startHeight = rect.height;
+        handle.setPointerCapture(e.pointerId);
+        document.body.style.userSelect = 'none';
+      });
+
+      handle.addEventListener('pointermove', (e) => {
+        if (!isResizing) return;
+        // Dragging top-left corner left (negative deltaX) increases width; dragging up (negative deltaY) increases height
+        const deltaX = startX - e.clientX;
+        const deltaY = startY - e.clientY;
+
+        const minWidth = 310;
+        const maxWidth = Math.min(920, window.innerWidth - 24);
+        const minHeight = 360;
+        const maxHeight = Math.min(860, window.innerHeight - 104);
+
+        const nextWidth = Math.max(minWidth, Math.min(maxWidth, startWidth + deltaX));
+        const nextHeight = Math.max(minHeight, Math.min(maxHeight, startHeight + deltaY));
+
+        dialog.style.width = `${Math.round(nextWidth)}px`;
+        dialog.style.height = `${Math.round(nextHeight)}px`;
+      });
+
+      const stopResize = (e) => {
+        if (!isResizing) return;
+        isResizing = false;
+        document.body.style.userSelect = '';
+        try {
+          if (e && e.pointerId !== undefined) handle.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+      };
+
+      handle.addEventListener('pointerup', stopResize);
+      handle.addEventListener('pointercancel', stopResize);
+    }
+
+    // Immediate Render + Cloud Sync Startup
+    initTonyChatResizer();
+    renderTonyChatMessages();
+    updateApiKeyStatusUI();
+    renderAll();
+    initCloudBackend();
+  </script>
+</body>
+</html>
